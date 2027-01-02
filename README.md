@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <strong>面向 Windows 10 Enterprise LTSC 2019 x64 的分步装机清单（Legacy + MBR / UEFI + GPT 双路线，含低端机适配）、驱动核对、一键优化、验收脚本、官方软件与开荒清单及 A4 速查页。</strong><br>
-  <strong>Step-by-step setup guides (Legacy + MBR and UEFI + GPT routes, with low-end hardware guidance), driver checklists, one-click tuning, acceptance checks, official software / first-boot checklist and printable A4 quick cards for Windows 10 Enterprise LTSC 2019 x64.</strong>
+  <strong>面向 Windows 10 Enterprise LTSC 2019 x64 的分步装机清单（Legacy + MBR / UEFI + GPT 双路线，含低端机与特殊机型 / 保留数据适配）、驱动核对、一键优化、验收脚本、官方软件与开荒清单及 A4 速查页。</strong><br>
+  <strong>Step-by-step setup guides (Legacy + MBR and UEFI + GPT routes, with low-end and special-machine / data-preserving guidance), driver checklists, one-click tuning, acceptance checks, official software / first-boot checklist and printable A4 quick cards for Windows 10 Enterprise LTSC 2019 x64.</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2563EB.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Version: v1.0.3" src="https://img.shields.io/badge/version-v1.0.3-7C3AED.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version: v1.0.4" src="https://img.shields.io/badge/version-v1.0.4-7C3AED.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Platform: Windows 10 LTSC 2019 x64" src="https://img.shields.io/badge/platform-Windows%2010%20LTSC%202019%20x64-0078D6.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Runtime: Batch + PowerShell" src="https://img.shields.io/badge/runtime-Batch%20%2B%20PowerShell-5391FE.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Stack: Setup Docs + Tuning + Print" src="https://img.shields.io/badge/stack-Setup%20Docs%20%2B%20Tuning%20%2B%20Print-512BD4.svg"></a>
@@ -30,7 +30,7 @@
 
 **Win10 LTSC 2019 Install Kit（Windows 10 Enterprise LTSC 2019 装机与优化套件）** 是一套面向简体中文环境、适用于 x64 版 Windows 10 Enterprise LTSC 2019 的装机资料与批处理脚本合集：
 
-- 中文分步文档：从制作启动 U 盘、Legacy + MBR / UEFI + GPT 双路线选择、BIOS 设置、安装到首次进桌面，并含低端机 / 老机器适配建议；
+- 中文分步文档：从制作启动 U 盘、Legacy + MBR / UEFI + GPT 双路线选择、BIOS 设置、安装到首次进桌面，并含低端机 / 老机器适配建议与单盘多分区保留数据安装说明；
 - 驱动下载与核对清单：官方来源、老机 / 低端机驱动说明、安装顺序与验证方法；
 - 官方必备软件与开荒清单：2027-01-02 核验的最新官方版本、官方入口、防流氓软件铁律与进桌面后的开荒步骤；
 - 两个管理员批处理脚本：一键优化（`.NET 3.5` 前置检查、休眠、按物理内存计算虚拟内存、搜索索引 / 遥测 / OneDrive 自启、电源计划——支持时切高性能，不支持则保持当前）与装完验收（生成 GBK 文本报告，含 CPU / 内存摘要、固件模式与磁盘分区样式）；
@@ -40,11 +40,12 @@
 
 ### 核心特性
 
-- **分步装机清单**：`docs/装系统分步清单.md` 覆盖启动 U 盘制作（Rufus，Legacy + MBR 与 UEFI + GPT 双路线）、两套 BIOS 设置、两种分区布局、安装、OOBE、首次进入桌面与排障，并附低端机 / 老机器适配建议。
+- **分步装机清单**：`docs/装系统分步清单.md` 覆盖启动 U 盘制作（Rufus，Legacy + MBR 与 UEFI + GPT 双路线）、两套 BIOS 设置、整盘新建与**保留数据模式**、安装、OOBE、首次进入桌面与排障，并附低端机 / 老机器适配建议。
+- **特殊机型与保留数据适配**：`docs/特殊机型适配.md` 专门处理白牌公模 N5105 / Jasper Lake、单盘 C/D/E 多分区只格式化 C、无 TPM / Secure Boot 关闭、无有线网口离线准备 Intel Wireless-AC 9461 无线驱动、白牌 AMI 启动键候选与 LTSC 2019 核显驱动风险。
 - **驱动核对清单**：`docs/驱动下载清单.md` 列出官方来源、核对方式、安装顺序与老机驱动说明。
 - **官方软件与开荒清单**：`docs/必备软件与开荒清单.md` 汇总豆包、微信、微信输入法、Chrome、Microsoft Edge（可选）、7-Zip、LibreOffice、SumatraPDF、VLC、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、腾讯会议等官方入口与 2027-01-02 核验版本，配套防流氓软件铁律、开荒顺序、隐私 / 启动项 / Defender 设置与验收表；只提供官网链接，不托管安装包，不推荐破解版、精简版、绿色修改版或激活工具。
 - **一键优化批处理**：`scripts/一键优化.bat` 先检查 `.NET 3.5` 并请求确认，再执行关闭休眠、按物理内存计算虚拟内存（初始 = 内存/2，最大 = 内存×1.5，带上下限）、搜索索引 / 遥测 / OneDrive 自启处理与电源计划切换（机型有高性能计划时切换；没有时保持当前计划并给出提示，不计警告）；休眠、虚拟内存、服务配置、电源计划与快速启动等关键步骤检查返回码并汇总警告。
-- **装完验收批处理**：`scripts/装完验收.bat` 通过 PowerShell CIM 汇总系统版本、硬件摘要（CPU / 内存）、固件模式（`firmware_type`：UEFI 或 Legacy）、磁盘分区样式（`PartitionStyle`：GPT 或 MBR）、驱动状态、虚拟内存、休眠文件、磁盘、网络与激活状态，统一以 ANSI/GBK 写入同目录报告，避免 WMIC 混合编码乱码。
+- **装完验收批处理**：`scripts/装完验收.bat` 通过 PowerShell CIM 汇总系统版本、硬件摘要（CPU / 内存）、固件模式（`firmware_type`：UEFI 或 Legacy）、磁盘分区样式（`PartitionStyle`：GPT 或 MBR）、分区与卷（`Get-Partition` / `Get-Volume`，便于核对保留数据分区仍在）、驱动状态、虚拟内存、休眠文件、磁盘、网络与激活状态，统一以 ANSI/GBK 写入同目录报告，避免 WMIC 混合编码乱码。
 - **A4 打印页**：`print/` 下 3 份 Markdown 速查卡，可直接转 PDF / 打印。
 - **通用脱敏模板**：全部文档使用通用步骤与占位示例，不含任何真实账号、序列号、设备名或密钥。
 
@@ -55,7 +56,8 @@
 | 检查 | 结果 |
 | --- | --- |
 | Python 校验脚本 `tests/check_kit.py`（必需文件、全量 Markdown UTF-8 与相对链接、软件清单外链官方域名白名单、批处理 GBK/GB18030 + CRLF、脚本关键静态断言、敏感模式扫描） | ✅ 通过 |
-| 文档与脚本一致性（Legacy + MBR / UEFI + GPT 双路线、低端机建议、U 盘制作、OOBE 离线入口、安装顺序、`.NET 3.5` 前置检查、动态虚拟内存、验收报告编码与固件 / 分区信息、官方软件与开荒清单） | ✅ 已同步 |
+| 文档与脚本一致性（Legacy + MBR / UEFI + GPT 双路线、低端机建议、特殊机型 / 保留数据模式、U 盘制作、OOBE 离线入口、安装顺序、`.NET 3.5` 前置检查、动态虚拟内存、验收报告编码与固件 / 分区信息、官方软件与开荒清单） | ✅ 已同步 |
+| 小众机型画像静态核对（白牌 N5105 / 单盘 C·D·E / 无 TPM / Secure Boot 关闭 / 无有线网口 / Intel Wireless-AC 9461） | ✅ 已覆盖（画像级静态测试，不操作实机） |
 | 敏感信息模式扫描 | ✅ 0 命中 |
 | 实际重装系统 / 运行批处理 | ⏸ 未在真实 Windows 10 LTSC 2019 上执行；请在虚拟机 / 测试机验证 |
 
@@ -63,7 +65,7 @@
 
 - **目标系统**：Windows 10 Enterprise LTSC 2019 x64（简体中文），自带 Windows PowerShell 5.1
 - **安装环境**：可正常使用的 Windows 电脑（制作 U 盘时不要把目标 U 盘当存储盘）、8 GB 以上 U 盘（还要放驱动 / 软件建议 16 GB 以上）、可联网的设备
-- **机型适配**：老机 / 新机按固件选择 **Legacy + MBR** 或 **UEFI + GPT** 路线，两条路线不能混用；x64 镜像要求设备支持 Intel / AMD 的 x86-64 架构，极少数仅支持 32 位 UEFI 的早期平板 / 上网本以及 ARM64 设备不适用
+- **机型适配**：老机 / 新机按固件选择 **Legacy + MBR** 或 **UEFI + GPT** 路线，两条路线不能混用；单盘多分区且要保留 D/E 时走 `docs/特殊机型适配.md` 的保留数据模式（只格式化 C）；x64 镜像要求设备支持 Intel / AMD 的 x86-64 架构，极少数仅支持 32 位 UEFI 的早期平板 / 上网本以及 ARM64 设备不适用
 - **低端机**：2GB 内存可安装但较卡，4GB 内存 / 机械硬盘可轻办公；建议加内存、换 SSD 并参考主清单末尾的低端机适配建议
 - **脚本运行**：管理员权限批处理（脚本开头使用 `fltmc` 检查权限；`装完验收.bat` 非管理员也可运行，但部分信息可能读取不全）
 - **注意**：脚本使用 `chcp 936` 与 GBK 编码，编辑时请保持编码以免中文乱码
@@ -115,7 +117,7 @@ git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 
 ### 安全与可靠性
 
-- 安装过程会清空目标磁盘，请先备份所有数据并确认启动盘选择正确。
+- **整盘新建模式**会清空目标磁盘；**保留数据模式**只格式化原系统分区（通常是 C），但仍有选错分区 / 分区表损坏风险，请先备份所有重要数据并核对分区；详见 [特殊机型适配.md](docs/特殊机型适配.md)。
 - 仓库不附带 ISO、驱动或激活工具；请只从官方或可信来源获取系统镜像与驱动。
 - 软件清单只给官方入口，不托管安装包、不提供网盘分流；不推荐破解版、精简版、绿色修改版或激活工具。第三方官网可能带推广位或安装器附带勾选，务必自定义安装并取消全部附赠，核对数字签名；`驱动总裁` 仅作缺驱动时的应急工具且只装本体。
 - `一键优化.bat` 会修改系统设置（休眠、虚拟内存、服务 / 计划任务自启、电源计划等），运行前会列出改动并等待确认；请先阅读脚本，恢复方法见 [docs/FAQ.md](docs/FAQ.md)。电源计划仅在机型提供高性能计划时切换，否则保持当前计划并提示。
@@ -129,6 +131,7 @@ git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 win10-ltsc2019-install-kit/
 ├── docs/
 │   ├── 装系统分步清单.md
+│   ├── 特殊机型适配.md
 │   ├── 驱动下载清单.md
 │   └── 必备软件与开荒清单.md
 ├── scripts/
@@ -139,7 +142,7 @@ win10-ltsc2019-install-kit/
 │   ├── 打印页2-故障对照表.md
 │   └── 打印页3-软件清单.md
 ├── tests/check_kit.py        # 静态校验脚本（CI）
-├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md · docs/必备软件与开荒清单.md
+├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md · docs/必备软件与开荒清单.md · docs/特殊机型适配.md
 ├── assets/icon.png
 ├── .github/workflows/ci.yml
 ├── LICENSE · SECURITY.md · CONTRIBUTING.md · CHANGELOG.md · AGENTS.md
@@ -150,7 +153,8 @@ win10-ltsc2019-install-kit/
 
 | 文档 | 内容 |
 | --- | --- |
-| [docs/装系统分步清单.md](docs/装系统分步清单.md) | 主装机流程 |
+| [docs/装系统分步清单.md](docs/装系统分步清单.md) | 主装机流程（整盘新建 / 保留数据模式） |
+| [docs/特殊机型适配.md](docs/特殊机型适配.md) | 白牌公模、N5105、单盘多分区保留数据、无有线网口、无 TPM / Secure Boot 关闭的专项适配 |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | 驱动来源与核对清单 |
 | [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | 最新官方必备软件、官方入口、防流氓软件铁律与开荒步骤 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 仓库结构与脚本设计边界 |
@@ -174,6 +178,7 @@ python tests/check_kit.py
 - 未提供 ISO、驱动、激活工具或其他二进制文件，需要自行准备合法来源。
 - 文档中的 BIOS 按键、菜单名与分区布局因主板 / 固件而异，请以实际设备为准；Legacy + MBR 与 UEFI + GPT 两条路线必须与其制作参数、BIOS 设置、启动项和分区表保持一致，不能混用。
 - 仅支持 x64：极少数只提供 32 位 UEFI 启动的早期平板 / 上网本无法启动本套件的镜像；2GB 内存可装但较卡，低端机流畅度取决于硬件，软件优化不能替代加内存 / 换 SSD。
+- 白牌公模 N5105（Jasper Lake）等较新平台装 LTSC 2019（1809）属于**有条件适配**：N5105 的核显在新版 Intel 官方驱动支持列表中不包含 1809，可能无法完整驱动显示 / 音频 / 芯片组；如可换系统，优先用 Windows 10 LTSC 2021（21H2）或 Win10 22H2；无有线网口必须提前离线准备 Wi-Fi 驱动；单盘多分区必须走保留数据模式，详见 [特殊机型适配.md](docs/特殊机型适配.md)。
 - 批处理脚本不会自动备份数据，也不会检查磁盘上的重要文件；重装与优化前必须自行备份。
 - 未在真实新装系统上执行自动化验收；`scripts/装完验收.bat` 的报告字段取决于 WMI / CIM 可用性与系统状态（`firmware_type` 在极少数环境可能为空，此时仍会输出磁盘 `PartitionStyle`）。
 - 软件清单版本核验于 2027-01-02，官网随时可能更新；LTSC 2019（1809）已停止主流支持，部分最新版软件可能不再兼容，若官方安装器拒绝请使用官网归档兼容版或升级系统，不要从第三方下载旧安装包。
@@ -199,7 +204,7 @@ python tests/check_kit.py
 
 **Win10 LTSC 2019 Install Kit** is a practical collection of setup guides and batch scripts for Simplified Chinese Windows 10 Enterprise LTSC 2019 x64:
 
-- a step-by-step Chinese guide from USB creation (Rufus; Legacy + MBR and UEFI + GPT routes), BIOS settings and partitioning through installation, OOBE, first login, troubleshooting and low-end hardware guidance;
+- a step-by-step Chinese guide from USB creation (Rufus; Legacy + MBR and UEFI + GPT routes), BIOS settings and partitioning through installation, OOBE, first login, troubleshooting, low-end hardware guidance and data-preserving setup on multi-partition disks;
 - a driver download and verification checklist with official-source, older-hardware and install-order guidance;
 - an official software and first-boot checklist (verified 2027-01-02) with official download pages, anti-bundleware rules and a complete post-install first-boot workflow;
 - two elevated batch scripts: one-click tuning (`.NET 3.5` precheck, hibernation, RAM-aware page file, search indexing / telemetry / OneDrive startup, power plan — switches to High Performance when available, otherwise keeps the current plan) and post-install acceptance (writes a GBK text report with CPU / RAM summary, firmware mode and disk partition style);
@@ -209,11 +214,12 @@ The repo contains text guides, reviewable batch scripts (GBK-encoded), a Python 
 
 ### Key Features
 
-- **Step-by-step setup guide**: `docs/装系统分步清单.md` covers boot-media creation (Rufus; Legacy + MBR and UEFI + GPT routes), both BIOS configurations, both partition layouts, installation, OOBE, first login, troubleshooting and low-end / older-hardware recommendations.
+- **Step-by-step setup guide**: `docs/装系统分步清单.md` covers boot-media creation (Rufus; Legacy + MBR and UEFI + GPT routes), both BIOS configurations, clean-disk and **data-preserving** partition modes, installation, OOBE, first login, troubleshooting and low-end / older-hardware recommendations.
+- **Special-machine & data-preserving guide**: `docs/特殊机型适配.md` covers white-label N5105 / Jasper Lake machines, formatting only C on a single disk split into C/D/E, no TPM / Secure Boot off, offline Intel Wireless-AC 9461 Wi-Fi driver preparation, white-label AMI boot-key candidates and LTSC 2019 graphics-driver risk.
 - **Driver checklist**: `docs/驱动下载清单.md` lists official sources, verification methods, install order and older-hardware notes.
 - **Official software & first-boot checklist**: `docs/必备软件与开荒清单.md` (Chinese) covers Doubao, WeChat, WeChat Input Method, Chrome, Microsoft Edge (optional), 7-Zip, LibreOffice, SumatraPDF, VLC, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent and Tencent Meeting with official download pages and versions verified on 2027-01-02, plus anti-bundleware rules, first-boot order, privacy / startup / Defender settings and an acceptance table. It links to official sites only — no installers are hosted, and no cracked, lite, modified or activation tools are recommended.
 - **One-click tuning batch**: `scripts/一键优化.bat` checks `.NET 3.5` and asks for confirmation first, then disables hibernation, computes a RAM-aware page file (initial = RAM/2, max = RAM×1.5 with bounds), handles search indexing / telemetry / OneDrive startup and selects the High Performance power plan when the machine provides it (otherwise keeps the current plan with a notice, not a warning); key steps (hibernation, page file, service config, power plan, Fast Startup) check exit codes and summarize warnings.
-- **Acceptance batch**: `scripts/装完验收.bat` collects OS build, hardware summary (CPU / RAM), firmware mode (`firmware_type`: UEFI or Legacy), disk partition style (`PartitionStyle`: GPT or MBR), driver status, page file, hibernation file, disks, network and activation state through PowerShell CIM and writes a consistent ANSI/GBK report beside the script (no raw WMIC redirection).
+- **Acceptance batch**: `scripts/装完验收.bat` collects OS build, hardware summary (CPU / RAM), firmware mode (`firmware_type`: UEFI or Legacy), disk partition style (`PartitionStyle`: GPT or MBR), partitions and volumes (`Get-Partition` / `Get-Volume`, useful to confirm preserved data partitions), driver status, page file, hibernation file, disks, network and activation state through PowerShell CIM and writes a consistent ANSI/GBK report beside the script (no raw WMIC redirection).
 - **A4 print pages**: three Markdown quick cards under `print/` ready for PDF export / printing.
 - **Generic, sanitized templates**: every document uses generic steps and placeholder examples — no real accounts, serials, hostnames or keys.
 
@@ -224,7 +230,8 @@ Pre-release checks (see [docs/TESTING.md](docs/TESTING.md)):
 | Check | Result |
 | --- | --- |
 | Python checker `tests/check_kit.py` (required files, UTF-8 and relative links for all Markdown, official-domain allowlist for software links, GBK/GB18030 + CRLF batch files, key script assertions, secret-pattern scan) | ✅ Passed |
-| Doc/script consistency (Legacy + MBR / UEFI + GPT routes, low-end guidance, USB creation, OOBE offline entry, install order, `.NET 3.5` precheck, RAM-aware page file, report encoding plus firmware / partition info, official software & first-boot checklist) | ✅ Synced |
+| Doc/script consistency (Legacy + MBR / UEFI + GPT routes, low-end guidance, special-machine / data-preserving mode, USB creation, OOBE offline entry, install order, `.NET 3.5` precheck, RAM-aware page file, report encoding plus firmware / partition info, official software & first-boot checklist) | ✅ Synced |
+| Static niche-machine profile check (white-label N5105 / single disk C·D·E / no TPM / Secure Boot off / Wi-Fi only / Intel Wireless-AC 9461) | ✅ Covered (profile-level static test; no real-machine operation) |
 | Sensitive-data pattern scan | ✅ 0 hits |
 | Actually reinstalling Windows / running the batch files | ⏸ Not run on a real Windows 10 LTSC 2019 host; validate in a VM or lab machine |
 
@@ -232,7 +239,7 @@ Pre-release checks (see [docs/TESTING.md](docs/TESTING.md)):
 
 - **Target OS**: Windows 10 Enterprise LTSC 2019 x64 (Simplified Chinese) with built-in Windows PowerShell 5.1
 - **Authoring environment**: a working Windows PC (do not use the target USB stick as storage while writing it), a USB drive of 8 GB+ (16 GB+ recommended if you also store drivers / software), internet access for downloads
-- **Hardware coverage**: choose **Legacy + MBR** (older / CSM-only machines) or **UEFI + GPT** (newer / UEFI-only machines, disks >2TB); never mix the routes; the x64 image requires Intel / AMD x86-64 capability, so the very few early tablets / netbooks with 32-bit UEFI only and ARM64 devices are not supported
+- **Hardware coverage**: choose **Legacy + MBR** (older / CSM-only machines) or **UEFI + GPT** (newer / UEFI-only machines, disks >2TB); never mix the routes; on a single disk split into multiple partitions when D/E must be kept, use the data-preserving mode in `docs/特殊机型适配.md` (format C only); the x64 image requires Intel / AMD x86-64 capability, so the very few early tablets / netbooks with 32-bit UEFI only and ARM64 devices are not supported
 - **Low-end machines**: 2GB RAM installs but feels sluggish; 4GB RAM + HDD is usable for light work; prefer more RAM / an SSD and follow the low-end guidance at the end of the main guide
 - **Script runtime**: elevated batch (both scripts check privileges with `fltmc`; the acceptance script still runs without elevation but may miss some hardware details)
 - **Note**: scripts use `chcp 936` and GBK encoding; preserve the encoding when editing or Chinese text will break
@@ -284,7 +291,7 @@ The repo has three layers: `docs/` holds the actionable main guides and checklis
 
 ### Security & Reliability
 
-- Installation erases the target disk; back up all data and double-check the selected boot drive first.
+- **Clean-disk mode** erases the target disk; **data-preserving mode** formats only the old system partition (normally C) but still carries wrong-partition / partition-table risk — back up all important data and verify partitions first; see [特殊机型适配.md](docs/特殊机型适配.md).
 - No ISO, drivers or activation tools are bundled; obtain images and drivers only from official or trusted sources.
 - The software list links to official sites only and hosts no installers or mirrors; no cracked, lite, modified or activation tools are recommended. Official pages or installers may show promotions or pre-checked extras — always use custom install, clear every bundled option and verify the digital signature; `驱动总裁` (DrvCeo) is an emergency-only driver tool and only its main program should be installed.
 - `一键优化.bat` changes system settings (hibernation, page file, service/scheduled-task startup, power plan); it lists the changes and waits for confirmation before running. Read it first; see [docs/FAQ.md](docs/FAQ.md) for rollback steps. The power plan is switched only when the machine provides High Performance; otherwise the current plan stays with a notice.
@@ -319,7 +326,8 @@ win10-ltsc2019-install-kit/
 
 | Document | Contents |
 | --- | --- |
-| [docs/装系统分步清单.md](docs/装系统分步清单.md) | Main installation walkthrough |
+| [docs/装系统分步清单.md](docs/装系统分步清单.md) | Main installation walkthrough (clean-disk / data-preserving modes) |
+| [docs/特殊机型适配.md](docs/特殊机型适配.md) | White-label / N5105 / single-disk multi-partition / Wi-Fi-only / no-TPM / Secure-Boot-off adaptations |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | Driver sources and verification checklist |
 | [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | Official latest software, official links, anti-bundleware rules and first-boot workflow (Chinese) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Repository layout and script design boundaries |
@@ -343,6 +351,7 @@ python tests/check_kit.py
 - No ISO, drivers, activation tools or other binaries are provided; prepare lawful sources yourself.
 - BIOS keys, menu labels and partition layouts vary by motherboard/firmware — follow your actual device; the Legacy + MBR and UEFI + GPT routes must match the USB options, BIOS settings, boot entry and target partition style, and must never be mixed.
 - x64 only: the very few early tablets / netbooks with 32-bit UEFI only cannot boot this kit's image; 2GB RAM installs but is slow, and low-end performance depends on hardware — software tuning cannot replace adding RAM or an SSD.
+- White-label N5105 (Jasper Lake) and similar newer platforms running LTSC 2019 (1809) are **conditionally supported**: Intel's newer official graphics driver support table does not include 1809, so display / audio / chipset drivers may be incomplete; prefer Windows 10 LTSC 2021 (21H2) or Win10 22H2 when possible; Wi-Fi-only machines require an offline wireless driver; single-disk multi-partition machines must use the data-preserving mode — see [特殊机型适配.md](docs/特殊机型适配.md).
 - Batch scripts do not back up data or check for important files; back up before reinstalling or tuning.
 - Automated acceptance was not run on a freshly installed system; report fields from `scripts/装完验收.bat` depend on WMI/CIM availability and system state (`firmware_type` may be blank in rare environments, while disk `PartitionStyle` is still reported).
 - Software versions were verified on 2027-01-02 and may change any time; Windows 10 LTSC 2019 (1809) is past mainstream support, so some latest releases may no longer be compatible. If the official installer refuses to run, use an archived compatible build from the official site or upgrade Windows — never download old installers from third-party sites.

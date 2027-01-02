@@ -1,5 +1,29 @@
 # Changelog · 更新日志
 
+## 1.0.4 — 2027-01-02
+
+### 中文
+
+- **新增特殊机型适配文档**：新增 `docs/特殊机型适配.md`，面向白牌 / 公模 N5105（Jasper Lake）、单盘 1TB SSD 分 C/D/E 三分区、无 TPM、Secure Boot 关闭、仅 Intel Wireless-AC 9461 Wi-Fi 无有线网口、16GB 内存仅可见约 11.75GB 的小众机型画像，给出逐项适配结论、风险提示与专项验收清单。
+- **新增“保留数据模式”**：主清单第⑥步改为双模式——整盘新建（数据可全部清除）与保留数据（单盘多分区只格式化原 C 系统分区，不动 EFI / MSR / Recovery / D / E，不执行 `clean` / `convert`）；避免把单盘 C/D/E 当三块盘而误删 D/E；补充原系统 Win11 激活不等于 LTSC 2019 激活的提醒。
+- **无有线网口 / 无线网卡离线准备**：主清单、驱动下载清单、打印页与 FAQ 补充 Intel AC 9461 等无线网卡官方 Win10 64-bit 驱动提前放 U 盘 `DRIVER\wifi\`、设备管理器按硬件 ID 查找、安卓手机 USB 网络共享应急；白牌公模按 CPU 平台 + 硬件 ID 找 Intel 官方驱动。
+- **白牌 AMI 与无 TPM / Secure Boot 关闭适配**：补充白牌 AMI 常见 Boot Menu / BIOS 按键候选（F7/F11/F12/ESC/F2/Fn 组合）、LTSC 2019 不强制 TPM 2.0 / Secure Boot（保持关闭也可装）、BIOS 保留内存（UMA/DVMT）只可谨慎尝试且 11.75GB 已够用。
+- **系统版本风险提示**：明确 LTSC 2019（1809）对 Jasper Lake 属于旧系统装新平台；Intel 官方新版核显驱动支持列表不包含 1809，核显 / 音频 / 芯片组驱动可能不全；日常使用优先改用 Windows 10 LTSC 2021（21H2）/ 22H2，坚持 LTSC 2019 需离线备齐官方驱动并接受风险。
+- **装完验收增强**：`scripts/装完验收.bat` 新增【7.5】`Get-Partition` / `Get-Volume` 分区与卷清单，保留数据模式装完可直接核对 D/E 等非系统分区仍在。
+- **文档与测试同步**：README 中英文、FAQ、TESTING、ARCHITECTURE、SECURITY、AGENTS、打印页 1/2 与必备软件清单同步到 v1.0.4；`tests/check_kit.py` 增加特殊机型文档、保留数据模式、离线 Wi-Fi 驱动、验收分区 / 卷命令断言；版本一致性更新至 1.0.4。
+- 本版针对白牌 N5105 画像仅做**静态画像测试与文档 / 脚本静态校验**，**未操作该实机，也未在真实 Windows 10 LTSC 2019 上执行安装或批处理**。
+
+### English
+
+- **Added special-machine guide**: new `docs/特殊机型适配.md` covers white-label / unbranded N5105 (Jasper Lake), one 1TB SSD split into C/D/E, no TPM, Secure Boot off, Wi-Fi-only Intel Wireless-AC 9461, and 16GB RAM with about 11.75GB visible; it provides per-item verdicts, risk notes and a dedicated acceptance checklist.
+- **Added data-preserving mode**: step ⑥ in the main guide now has two modes — clean disk (all data may be erased) and data-preserving (format only the old C system partition on a multi-partition single disk; leave EFI / MSR / Recovery / D / E untouched; never run `clean` / `convert`). This prevents treating a single C/D/E disk as three separate disks and wiping D/E; also notes that existing Windows 11 activation does not activate LTSC 2019.
+- **Wi-Fi-only / offline wireless driver preparation**: main guide, driver checklist, print cards and FAQ now cover downloading the official Windows 10 64-bit driver for Intel AC 9461 and similar adapters ahead of time into `DRIVER\wifi\`, finding drivers by hardware ID in Device Manager, and Android USB tethering as a temporary fallback; white-label machines should match CPU platform plus hardware ID to Intel official drivers.
+- **White-label AMI / no-TPM / Secure-Boot-off adaptation**: added common white-label AMI boot-menu / BIOS key candidates (F7/F11/F12/ESC/F2/Fn combos), clarified LTSC 2019 does not require TPM 2.0 or Secure Boot (staying disabled is fine), and covered firmware-reserved RAM (UMA/DVMT) caution — 11.75GB is already sufficient.
+- **OS-version risk note**: clarified that LTSC 2019 (1809) on Jasper Lake is an old OS on a newer platform; Intel's newer official graphics driver support table does not include 1809, so graphics / audio / chipset drivers may be incomplete. Prefer Windows 10 LTSC 2021 (21H2) / 22H2 for daily use; if staying on LTSC 2019, prepare official offline drivers and accept the risk.
+- **Acceptance script enhancement**: `scripts/装完验收.bat` now adds section 7.5 with `Get-Partition` / `Get-Volume` listings so data-preserving installs can verify D/E and other non-system partitions remain present.
+- **Docs & tests synced**: README (both languages), FAQ, TESTING, ARCHITECTURE, SECURITY, AGENTS, print pages 1/2 and the software checklist updated to v1.0.4; `tests/check_kit.py` adds assertions for the special-machine guide, data-preserving mode, offline Wi-Fi driver and partition / volume acceptance queries; version consistency bumped to 1.0.4.
+- This release performed **static profile testing and static doc/script checks only for the white-label N5105 profile** — **no operation was performed on that real machine, and no install or batch execution was run on a real Windows 10 LTSC 2019 host**.
+
 ## 1.0.3 — 2027-01-02
 
 ### 中文

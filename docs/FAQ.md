@@ -22,6 +22,10 @@ LTSC 2019 默认未启用 .NET 3.5。脚本会检查注册表中的启用状态�
 
 Windows 10 LTSC 2019 x64 最低要求 2GB 内存：2GB 能完成安装但会比较卡，建议优先加到 4GB 及以上；4GB 内存 + 机械硬盘可轻办公，按 `一键优化.bat` 的公式设置虚拟内存，减少常驻自启，关闭透明效果并在性能选项选「调整为最佳性能」。条件允许优先把系统盘换成 SSD；机械硬盘系统盘保持至少 15% 空闲并定期整理。低端机/老机器详细建议见 `docs/装系统分步清单.md` 末尾「低端机 / 老机器适配建议」与 `docs/必备软件与开荒清单.md` 2.10 节。需要说明：能装、能正常使用不等于绝对流畅，不能用软件优化替代硬件瓶颈。
 
+### Q：白牌公模 N5105 笔记本（无 TPM、Secure Boot 关闭、无有线网口、单盘 C/D/E 三分区）能用吗？
+
+硬件本体属于“有条件适配”：N5105 是 x64、UEFI + GPT，系统可见约 11.75GB 内存和 SATA SSD 都满足 LTSC 2019 的安装门槛；无 TPM、Secure Boot 关闭不影响 LTSC 2019。但必须做针对性处理：① **单盘 C/D/E 不能按主清单默认的“删除所有分区 → 整盘新建”执行**，要按 `docs/特殊机型适配.md` 的保留数据模式，只格式化原系统分区（一般是 C），不动 EFI / MSR / 恢复分区 / D / E；② 无有线网口，提前把 Intel Wireless-AC 9461 等无线网卡的官方 Windows 10 64-bit 驱动离线存到 U 盘（例如 `DRIVER\wifi\`），否则进桌面没网；③ LTSC 2019（1809）是较旧的系统基线，Intel 官方新版核显驱动支持列表不包含 1809，Jasper Lake 的核显 / 音频 / 芯片组驱动可能不全；日常使用建议改用 Windows 10 LTSC 2021（21H2）或 Win10 22H2，坚持 LTSC 2019 需备齐官方离线驱动并接受风险。原 Win11 激活不等于 LTSC 2019 激活，请准备合法 LTSC 授权。详见 `docs/特殊机型适配.md`。
+
 ### Q：安装后缺少驱动怎么办？
 
 按 `docs/驱动下载清单.md` 的官方来源和顺序安装芯片组（Intel / AMD，按实际平台）、显卡、网卡、声卡等驱动；运行库只从微软官方按需安装，不要使用捆绑的第三方驱动包。
@@ -80,6 +84,10 @@ Yes — choose one of two routes and do not mix them: `Legacy + MBR` (older mach
 ### Q: Can low-end / older machines (2GB or 4GB RAM, mechanical hard drive) run it?
 
 Windows 10 LTSC 2019 x64 requires at least 2GB RAM: 2GB can install but will feel sluggish, so upgrading to 4GB or more is recommended first. A 4GB + HDD machine is usable for light office work: let `一键优化.bat` set the RAM-aware page file, reduce startup apps, turn off transparency and choose “Adjust for best performance”. Prefer an SSD for the system disk when possible; keep at least 15% free space on an HDD and defragment it periodically. See “低端机 / 老机器适配建议” at the end of `docs/装系统分步清单.md` and section 2.10 in `docs/必备软件与开荒清单.md`. Note: installable and usable does not mean fast; software tuning cannot replace hardware upgrades.
+
+### Q: Can a white-label N5105 laptop (no TPM, Secure Boot off, Wi-Fi only, one SSD split into C/D/E) use this kit?
+
+Conditionally yes: the N5105 is x64 with UEFI + GPT, about 11.75GB of visible RAM and a SATA SSD, so it meets the LTSC 2019 installation baseline; missing TPM and Secure Boot being off do not block LTSC 2019. Three targeted precautions are required: (1) **do not use the default “delete every partition → clean disk” flow** for a single disk split into C/D/E — use the data-preserving mode in `docs/特殊机型适配.md` and format only the old system partition (normally C), leaving EFI / MSR / Recovery / D / E untouched; (2) there is no Ethernet port, so prepare the official Windows 10 64-bit driver for the wireless adapter (e.g. Intel Wireless-AC 9461) offline on the USB drive (such as `DRIVER\wifi\`), otherwise there is no network after first boot; (3) LTSC 2019 (1809) is an older OS baseline: Intel's newer graphics driver support table does not list 1809, so Jasper Lake graphics / audio / chipset drivers may be incomplete. For daily use prefer Windows 10 LTSC 2021 (21H2) or Windows 10 22H2; if you stay on LTSC 2019, prepare official offline drivers and accept the risk. Existing Windows 11 activation does not activate LTSC 2019 — use a lawful LTSC license. See `docs/特殊机型适配.md`.
 
 ### Q: Drivers are missing after install.
 

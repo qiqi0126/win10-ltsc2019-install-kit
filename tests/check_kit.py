@@ -21,6 +21,7 @@ REQUIRED = [
     ".github/workflows/ci.yml",
     "assets/icon.png",
     "docs/装系统分步清单.md",
+    "docs/特殊机型适配.md",
     "docs/驱动下载清单.md",
     "docs/必备软件与开荒清单.md",
     "docs/ARCHITECTURE.md",
@@ -185,8 +186,8 @@ def check_software_links() -> None:
 def check_readme_structure(readme: str) -> None:
     if "## 简体中文" not in readme or "## English" not in readme:
         fail("README.md: missing 简体中文 / English section headings")
-    if "version-v1.0.3-" not in readme:
-        fail("README.md: version badge is not v1.0.3")
+    if "version-v1.0.4-" not in readme:
+        fail("README.md: version badge is not v1.0.4")
     cn, sep, en = readme.partition("## English")
     if not sep:
         fail("README.md: cannot split English section")
@@ -268,6 +269,9 @@ def check_acceptance(text: str) -> None:
         "TotalPhysicalMemory",
         "firmware_type",
         "PartitionStyle",
+        "Get-Partition",
+        "Get-Volume",
+        "7.5",
     ]
     for token in required_tokens:
         if token not in text:
@@ -276,6 +280,7 @@ def check_acceptance(text: str) -> None:
 
 def check_docs(texts: dict[str, str]) -> None:
     main_guide = texts["docs/装系统分步清单.md"]
+    special = texts["docs/特殊机型适配.md"]
     drivers = texts["docs/驱动下载清单.md"]
     software = texts["docs/必备软件与开荒清单.md"]
     faq = texts["docs/FAQ.md"]
@@ -301,7 +306,7 @@ def check_docs(texts: dict[str, str]) -> None:
     for token in ("我没有 Internet 连接", "继续执行受限设置", "bypassnro.cmd", "Shift + Fn + F10"):
         if token not in main_guide:
             fail(f"docs/装系统分步清单.md: missing OOBE guidance: {token}")
-    for token in ("Rufus", "MBR", "UEFI + GPT", "Legacy + MBR", "GPT", "NTFS", "WIN10", "sources\\sxs", "bootmgr", "EFI\\BOOT\\BOOTX64.EFI", "UEFI:NTFS", "UEFI Only", "Secure Boot", "EFI 系统分区", "MSR", "msinfo32", "convert gpt", "低端机 / 老机器适配建议", "32 位 UEFI", "ARM64", "BitLocker", "RST", "VMD", "加载驱动程序", "透明效果", "调整为最佳性能"):
+    for token in ("Rufus", "MBR", "UEFI + GPT", "Legacy + MBR", "GPT", "NTFS", "WIN10", "sources\\sxs", "bootmgr", "EFI\\BOOT\\BOOTX64.EFI", "UEFI:NTFS", "UEFI Only", "Secure Boot", "EFI 系统分区", "MSR", "msinfo32", "convert gpt", "低端机 / 老机器适配建议", "32 位 UEFI", "ARM64", "BitLocker", "RST", "VMD", "加载驱动程序", "透明效果", "调整为最佳性能", "特殊机型适配.md", "保留数据", "格式化", "Intel Wireless-AC 9461", "无有线网口", "TPM"):
         if token not in main_guide:
             fail(f"docs/装系统分步清单.md: missing all-machine / low-end detail: {token}")
     for token in ("GPT", "convert mbr", "diskpart", "0x7B", "AHCI", "safeboot minimal"):
@@ -315,7 +320,7 @@ def check_docs(texts: dict[str, str]) -> None:
         if token not in main_guide:
             fail(f"docs/装系统分步清单.md: missing first-boot / software guidance: {token}")
 
-    for token in ("Intel", "AMD", "Microsoft Visual C++ 2015–2022 Redistributable", "DirectX End-User Runtime", "Windows Update 可选驱动", "老机 / 低端机", "RST", "VMD", "加载驱动程序"):
+    for token in ("Intel", "AMD", "Microsoft Visual C++ 2015–2022 Redistributable", "DirectX End-User Runtime", "Windows Update 可选驱动", "老机 / 低端机", "RST", "VMD", "加载驱动程序", "Wireless-AC 9461", "DRIVER\\wifi", "白牌", "Jasper Lake"):
         if token not in drivers:
             fail(f"docs/驱动下载清单.md: missing official-source / low-end runtime detail: {token}")
     for token in ("管理员", "sources\\sxs", "LimitAccess", "不建议使用第三方"):
@@ -379,14 +384,14 @@ def check_docs(texts: dict[str, str]) -> None:
     if "破解版 / 精简版 / 绿色修改版 / 激活工具" not in software:
         fail("docs/必备软件与开荒清单.md: missing cracked/activation-tool prohibition")
 
-    for token in ("SCHEME_BALANCED", "AutomaticManagedPagefile=True", "HiberbootEnabled /t REG_DWORD /d 1", "Microsoft Store", "可以重复运行", "Windows Search", "高性能", "Legacy + MBR", "UEFI + GPT", "低端机 / 老机器", "32 位 UEFI", "ARM64", "保持当前计划"):
+    for token in ("SCHEME_BALANCED", "AutomaticManagedPagefile=True", "HiberbootEnabled /t REG_DWORD /d 1", "Microsoft Store", "可以重复运行", "Windows Search", "高性能", "Legacy + MBR", "UEFI + GPT", "低端机 / 老机器", "32 位 UEFI", "ARM64", "保持当前计划", "特殊机型适配.md", "保留数据", "Wireless-AC 9461", "N5105", "LTSC 2021"):
         if token not in faq:
             fail(f"docs/FAQ.md: missing rollback / all-machine instruction: {token}")
 
-    for token in ("Rufus", "bypassnro.cmd", "sources\\sxs", "GPT", "创建初始还原点", "Windows Update", "ISO 盘符", "Legacy + MBR", "UEFI + GPT", "EFI", "MSR", "Secure Boot", "msinfo32", "低端机"):
+    for token in ("Rufus", "bypassnro.cmd", "sources\\sxs", "GPT", "创建初始还原点", "Windows Update", "ISO 盘符", "Legacy + MBR", "UEFI + GPT", "EFI", "MSR", "Secure Boot", "msinfo32", "低端机", "特殊机型适配", "格式化", "AC 9461"):
         if token not in print1:
             fail(f"print/打印页1-装机速查卡.md: missing updated step: {token}")
-    for token in ("GPT", "MBR", "convert mbr", "convert gpt", "0x7B", "有多条内存", "硬盘灯不闪", "安全模式", "UEFI", "Secure Boot"):
+    for token in ("GPT", "MBR", "convert mbr", "convert gpt", "0x7B", "有多条内存", "硬盘灯不闪", "安全模式", "UEFI", "Secure Boot", "保留 D/E", "C 主分区", "F7"):
         if token not in print2:
             fail(f"print/打印页2-故障对照表.md: missing updated troubleshooting detail: {token}")
     for token in (
@@ -424,13 +429,41 @@ def check_docs(texts: dict[str, str]) -> None:
         if token not in print1:
             fail(f"print/打印页1-装机速查卡.md: missing software / first-boot step: {token}")
 
-    for token in ("v1.0.3", "Rufus", "CIM", "ANSI/GBK", "未在真实 Windows 10 LTSC 2019", "working-tree-encoding=GBK eol=crlf", "必备软件与开荒清单", "豆包", "微信输入法", "图吧工具箱", "驱动总裁", "HiBit Uninstaller", "开荒", "初始还原点", "官方域名白名单", "SumatraPDF", "Legacy + MBR", "UEFI + GPT", "低端机", "ARM64", "firmware_type", "PartitionStyle"):
+    for token in (
+        "白牌",
+        "N5105",
+        "Jasper Lake",
+        "单盘多分区",
+        "保留数据模式",
+        "只格式化",
+        "EFI",
+        "MSR",
+        "D/E",
+        "无 TPM",
+        "Secure Boot",
+        "Intel Wireless-AC 9461",
+        "DRIVER\\wifi",
+        "11.75GB",
+        "UMA",
+        "DVMT",
+        "LTSC 2021",
+        "1809",
+        "clean",
+        "convert gpt",
+        "BitLocker",
+        "F7",
+        "F2",
+        "激活",
+    ):
+        if token not in special:
+            fail(f"docs/特殊机型适配.md: missing special-machine guidance: {token}")
+    for token in ("v1.0.4", "Rufus", "CIM", "ANSI/GBK", "未在真实 Windows 10 LTSC 2019", "working-tree-encoding=GBK eol=crlf", "必备软件与开荒清单", "豆包", "微信输入法", "图吧工具箱", "驱动总裁", "HiBit Uninstaller", "开荒", "初始还原点", "官方域名白名单", "SumatraPDF", "Legacy + MBR", "UEFI + GPT", "低端机", "ARM64", "firmware_type", "PartitionStyle", "特殊机型适配.md", "N5105", "Jasper Lake", "保留数据", "Wireless-AC 9461", "Get-Partition", "Get-Volume"):
         if token not in readme:
             fail(f"README.md: missing updated content: {token}")
     if "WMIC" in readme and "no raw WMIC redirection" not in readme:
         fail("README.md: WMIC mention without explanation")
 
-    for token in ("ANSI/GBK", "PowerShell CIM", "working-tree-encoding=GBK", "确认", "必备软件与开荒清单", "官方域名白名单", "软件清单", "UEFI + GPT", "firmware_type", "PartitionStyle", "保持当前计划"):
+    for token in ("ANSI/GBK", "PowerShell CIM", "working-tree-encoding=GBK", "确认", "必备软件与开荒清单", "官方域名白名单", "软件清单", "UEFI + GPT", "firmware_type", "PartitionStyle", "保持当前计划", "特殊机型适配.md", "保留数据", "分区与卷"):
         if token not in architecture:
             fail(f"docs/ARCHITECTURE.md: missing updated architecture detail: {token}")
 
@@ -439,12 +472,12 @@ def check_versions(texts: dict[str, str]) -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    if "## 1.0.3 — 2027-01-02" not in changelog:
-        fail("CHANGELOG.md: missing 1.0.3 entry")
-    if "| 1.0.3（最新 / latest） | ✅ |" not in security:
-        fail("SECURITY.md: 1.0.3 not marked supported")
-    if "v1.0.3" not in agents:
-        fail("AGENTS.md: version not updated to v1.0.3")
+    if "## 1.0.4 — 2027-01-02" not in changelog:
+        fail("CHANGELOG.md: missing 1.0.4 entry")
+    if "| 1.0.4（最新 / latest） | ✅ |" not in security:
+        fail("SECURITY.md: 1.0.4 not marked supported")
+    if "v1.0.4" not in agents:
+        fail("AGENTS.md: version not updated to v1.0.4")
 
 
 def check_editorconfig() -> None:

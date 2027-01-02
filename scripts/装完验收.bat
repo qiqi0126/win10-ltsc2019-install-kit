@@ -94,6 +94,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& { try { Get-CimInstanc
 echo. >> "%REPORT%"
 
 :: ----------------------------------------------------------------
+:: 7.5 磁盘分区与卷：单盘多分区 / 保留数据模式核对（只读）
+:: ----------------------------------------------------------------
+echo 【7.5】磁盘分区与卷（保留数据模式请核对 D/E 等非系统分区仍在） >> "%REPORT%"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& { try { Get-Partition | Sort-Object DiskNumber,PartitionNumber | Select-Object DiskNumber,PartitionNumber,DriveLetter,Type,Size | Format-Table -AutoSize; Get-Volume | Where-Object { $_.DriveLetter } | Select-Object DriveLetter,FileSystemLabel,FileSystem,DriveType,Size,SizeRemaining | Format-Table -AutoSize } catch { '[读取失败] ' + $_.Exception.Message } } | Out-String -Width 200 | Out-File -FilePath $env:REPORT -Append -Encoding Default"
+echo. >> "%REPORT%"
+
+:: ----------------------------------------------------------------
 :: 8. 网络连通性
 :: ----------------------------------------------------------------
 echo 【8】网络连通性 >> "%REPORT%"
