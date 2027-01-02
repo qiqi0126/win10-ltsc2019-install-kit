@@ -2,7 +2,7 @@
 
 ## 项目定位 / What this repository is
 
-**Win10 LTSC 2019 装机与优化套件（Win10 LTSC 2019 Install Kit）** v1.0.4。Windows 10 Enterprise LTSC 2019 x64 通用装机与优化套件（覆盖 Legacy + MBR / UEFI + GPT 双路线与低端机适配）：分步文档、驱动清单、官方软件与开荒清单、管理员批处理脚本与 A4 打印页。
+**Win10 LTSC 2019 装机与优化套件（Win10 LTSC 2019 Install Kit）** v1.0.5。Windows 10 Enterprise LTSC 2019 x64 通用装机与优化套件（覆盖 Legacy + MBR / UEFI + GPT 双路线与低端机适配）：分步文档、驱动清单、官方软件与开荒清单（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin 编程工具链）、管理员批处理脚本与 A4 打印页。
 
 Generic Windows 10 Enterprise LTSC 2019 x64 setup and tuning kit: step-by-step guides, driver checklist, official software & first-boot checklist, elevated batch scripts and A4 quick cards.
 
@@ -10,7 +10,7 @@ Generic Windows 10 Enterprise LTSC 2019 x64 setup and tuning kit: step-by-step g
 
 - `README.md` — 中英双语总览、安装、快速开始、安全与验证（唯一权威入口）。
 - `docs/ARCHITECTURE.md` — 架构、数据流与设计边界。
-- `docs/必备软件与开荒清单.md` — 最新官方软件、官方入口、防流氓软件铁律与开荒流程（中文操作文档）。
+- `docs/必备软件与开荒清单.md` — 最新官方软件（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin 编程工具链）、官方入口、防流氓软件铁律与开荒流程（中文操作文档）。
 - `docs/特殊机型适配.md` — 白牌公模 N5105 / 单盘多分区保留数据 / 无有线网口 / 无 TPM 与 Secure Boot 关闭的专项适配（中文操作文档）。
 - `docs/TESTING.md` — 测试矩阵与发布前实际验证记录。
 - `docs/FAQ.md` — 常见问题与排障。

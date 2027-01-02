@@ -74,6 +74,11 @@ OFFICIAL_SOFTWARE_DOMAINS = (
     "rufus.ie",
     "notepad-plus-plus.org",
     "qbittorrent.org",
+    "python.org",
+    "git-scm.com",
+    "code.visualstudio.com",
+    "nodejs.org",
+    "adoptium.net",
 )
 
 PRINT3_REQUIRED_DOMAINS = (
@@ -93,6 +98,11 @@ PRINT3_REQUIRED_DOMAINS = (
     "rufus.ie",
     "notepad-plus-plus.org",
     "qbittorrent.org",
+    "python.org",
+    "git-scm.com",
+    "code.visualstudio.com",
+    "nodejs.org",
+    "adoptium.net",
 )
 
 
@@ -186,8 +196,8 @@ def check_software_links() -> None:
 def check_readme_structure(readme: str) -> None:
     if "## 简体中文" not in readme or "## English" not in readme:
         fail("README.md: missing 简体中文 / English section headings")
-    if "version-v1.0.4-" not in readme:
-        fail("README.md: version badge is not v1.0.4")
+    if "version-v1.0.5-" not in readme:
+        fail("README.md: version badge is not v1.0.5")
     cn, sep, en = readme.partition("## English")
     if not sep:
         fail("README.md: cannot split English section")
@@ -378,13 +388,37 @@ def check_docs(texts: dict[str, str]) -> None:
         "调整为最佳性能",
         "firmware_type",
         "PartitionStyle",
+        "Python",
+        "3.15.3",
+        "Git for Windows",
+        "2.56.1(2)",
+        "Visual Studio Code",
+        "1.151.1",
+        "Node.js",
+        "26.15.1 LTS",
+        "Eclipse Temurin",
+        "25.0.5.1+2",
+        "python.org/downloads/windows",
+        "git-scm.com/install/windows",
+        "code.visualstudio.com/download",
+        "nodejs.org/en/download",
+        "adoptium.net/temurin/releases",
+        "Add python.exe to PATH",
+        "python --version",
+        "git --version",
+        "code --version",
+        "node -v",
+        "npm -v",
+        "java -version",
+        "javac -version",
+        "2.11 编程工具链补充",
     ):
         if token not in software:
             fail(f"docs/必备软件与开荒清单.md: missing required content: {token}")
     if "破解版 / 精简版 / 绿色修改版 / 激活工具" not in software:
         fail("docs/必备软件与开荒清单.md: missing cracked/activation-tool prohibition")
 
-    for token in ("SCHEME_BALANCED", "AutomaticManagedPagefile=True", "HiberbootEnabled /t REG_DWORD /d 1", "Microsoft Store", "可以重复运行", "Windows Search", "高性能", "Legacy + MBR", "UEFI + GPT", "低端机 / 老机器", "32 位 UEFI", "ARM64", "保持当前计划", "特殊机型适配.md", "保留数据", "Wireless-AC 9461", "N5105", "LTSC 2021"):
+    for token in ("SCHEME_BALANCED", "AutomaticManagedPagefile=True", "HiberbootEnabled /t REG_DWORD /d 1", "Microsoft Store", "可以重复运行", "Windows Search", "高性能", "Legacy + MBR", "UEFI + GPT", "低端机 / 老机器", "32 位 UEFI", "ARM64", "保持当前计划", "特殊机型适配.md", "保留数据", "Wireless-AC 9461", "N5105", "LTSC 2021", "Python 3.15.3", "Git for Windows", "Visual Studio Code", "Node.js", "Eclipse Temurin", "Add python.exe to PATH", "python --version", "git --version"):
         if token not in faq:
             fail(f"docs/FAQ.md: missing rollback / all-machine instruction: {token}")
 
@@ -422,6 +456,16 @@ def check_docs(texts: dict[str, str]) -> None:
         "UEFI",
         "GPT",
         "低端机",
+        "Python 3.15.3",
+        "Git for Windows 2.56.1(2)",
+        "Visual Studio Code 1.151.1",
+        "Node.js 26.15.1 LTS",
+        "Eclipse Temurin 25 LTS",
+        "python.org",
+        "git-scm.com",
+        "code.visualstudio.com",
+        "nodejs.org",
+        "adoptium.net",
     ):
         if token not in print3:
             fail(f"print/打印页3-软件清单.md: missing software / first-boot detail: {token}")
@@ -457,13 +501,13 @@ def check_docs(texts: dict[str, str]) -> None:
     ):
         if token not in special:
             fail(f"docs/特殊机型适配.md: missing special-machine guidance: {token}")
-    for token in ("v1.0.4", "Rufus", "CIM", "ANSI/GBK", "未在真实 Windows 10 LTSC 2019", "working-tree-encoding=GBK eol=crlf", "必备软件与开荒清单", "豆包", "微信输入法", "图吧工具箱", "驱动总裁", "HiBit Uninstaller", "开荒", "初始还原点", "官方域名白名单", "SumatraPDF", "Legacy + MBR", "UEFI + GPT", "低端机", "ARM64", "firmware_type", "PartitionStyle", "特殊机型适配.md", "N5105", "Jasper Lake", "保留数据", "Wireless-AC 9461", "Get-Partition", "Get-Volume"):
+    for token in ("v1.0.5", "Rufus", "CIM", "ANSI/GBK", "未在真实 Windows 10 LTSC 2019", "working-tree-encoding=GBK eol=crlf", "必备软件与开荒清单", "豆包", "微信输入法", "图吧工具箱", "驱动总裁", "HiBit Uninstaller", "开荒", "初始还原点", "官方域名白名单", "SumatraPDF", "Legacy + MBR", "UEFI + GPT", "低端机", "ARM64", "firmware_type", "PartitionStyle", "特殊机型适配.md", "N5105", "Jasper Lake", "保留数据", "Wireless-AC 9461", "Get-Partition", "Get-Volume", "Python 3.15.3", "Git for Windows 2.56.1(2)", "Visual Studio Code 1.151.1", "Node.js 26.15.1 LTS", "Eclipse Temurin JDK 25 LTS", "python.org", "git-scm.com", "code.visualstudio.com", "nodejs.org", "adoptium.net"):
         if token not in readme:
             fail(f"README.md: missing updated content: {token}")
     if "WMIC" in readme and "no raw WMIC redirection" not in readme:
         fail("README.md: WMIC mention without explanation")
 
-    for token in ("ANSI/GBK", "PowerShell CIM", "working-tree-encoding=GBK", "确认", "必备软件与开荒清单", "官方域名白名单", "软件清单", "UEFI + GPT", "firmware_type", "PartitionStyle", "保持当前计划", "特殊机型适配.md", "保留数据", "分区与卷"):
+    for token in ("ANSI/GBK", "PowerShell CIM", "working-tree-encoding=GBK", "确认", "必备软件与开荒清单", "官方域名白名单", "软件清单", "UEFI + GPT", "firmware_type", "PartitionStyle", "保持当前计划", "特殊机型适配.md", "保留数据", "分区与卷", "Python", "Visual Studio Code", "Node.js", "Eclipse Temurin", "python.org", "git-scm.com", "code.visualstudio.com", "nodejs.org", "adoptium.net"):
         if token not in architecture:
             fail(f"docs/ARCHITECTURE.md: missing updated architecture detail: {token}")
 
@@ -472,12 +516,14 @@ def check_versions(texts: dict[str, str]) -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    if "## 1.0.4 — 2027-01-02" not in changelog:
-        fail("CHANGELOG.md: missing 1.0.4 entry")
-    if "| 1.0.4（最新 / latest） | ✅ |" not in security:
-        fail("SECURITY.md: 1.0.4 not marked supported")
-    if "v1.0.4" not in agents:
-        fail("AGENTS.md: version not updated to v1.0.4")
+    if "## 1.0.5 — 2027-01-02" not in changelog:
+        fail("CHANGELOG.md: missing 1.0.5 entry")
+    if "| 1.0.5（最新 / latest） | ✅ |" not in security:
+        fail("SECURITY.md: 1.0.5 not marked supported")
+    if "| 1.0.4 | ❌ |" not in security:
+        fail("SECURITY.md: 1.0.4 not marked unsupported")
+    if "v1.0.5" not in agents:
+        fail("AGENTS.md: version not updated to v1.0.5")
 
 
 def check_editorconfig() -> None:

@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2563EB.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Version: v1.0.4" src="https://img.shields.io/badge/version-v1.0.4-7C3AED.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version: v1.0.5" src="https://img.shields.io/badge/version-v1.0.5-7C3AED.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Platform: Windows 10 LTSC 2019 x64" src="https://img.shields.io/badge/platform-Windows%2010%20LTSC%202019%20x64-0078D6.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Runtime: Batch + PowerShell" src="https://img.shields.io/badge/runtime-Batch%20%2B%20PowerShell-5391FE.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Stack: Setup Docs + Tuning + Print" src="https://img.shields.io/badge/stack-Setup%20Docs%20%2B%20Tuning%20%2B%20Print-512BD4.svg"></a>
@@ -32,7 +32,7 @@
 
 - 中文分步文档：从制作启动 U 盘、Legacy + MBR / UEFI + GPT 双路线选择、BIOS 设置、安装到首次进桌面，并含低端机 / 老机器适配建议与单盘多分区保留数据安装说明；
 - 驱动下载与核对清单：官方来源、老机 / 低端机驱动说明、安装顺序与验证方法；
-- 官方必备软件与开荒清单：2027-01-02 核验的最新官方版本、官方入口、防流氓软件铁律与进桌面后的开荒步骤；
+- 官方必备软件与开荒清单：2027-01-02 核验的最新官方版本（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin JDK 编程工具链）、官方入口、防流氓软件铁律与进桌面后的开荒步骤；
 - 两个管理员批处理脚本：一键优化（`.NET 3.5` 前置检查、休眠、按物理内存计算虚拟内存、搜索索引 / 遥测 / OneDrive 自启、电源计划——支持时切高性能，不支持则保持当前）与装完验收（生成 GBK 文本报告，含 CPU / 内存摘要、固件模式与磁盘分区样式）；
 - 三页 A4 打印速查卡：装机步骤（含双路线）、故障对照表与软件 / 开荒速查。
 
@@ -43,7 +43,7 @@
 - **分步装机清单**：`docs/装系统分步清单.md` 覆盖启动 U 盘制作（Rufus，Legacy + MBR 与 UEFI + GPT 双路线）、两套 BIOS 设置、整盘新建与**保留数据模式**、安装、OOBE、首次进入桌面与排障，并附低端机 / 老机器适配建议。
 - **特殊机型与保留数据适配**：`docs/特殊机型适配.md` 专门处理白牌公模 N5105 / Jasper Lake、单盘 C/D/E 多分区只格式化 C、无 TPM / Secure Boot 关闭、无有线网口离线准备 Intel Wireless-AC 9461 无线驱动、白牌 AMI 启动键候选与 LTSC 2019 核显驱动风险。
 - **驱动核对清单**：`docs/驱动下载清单.md` 列出官方来源、核对方式、安装顺序与老机驱动说明。
-- **官方软件与开荒清单**：`docs/必备软件与开荒清单.md` 汇总豆包、微信、微信输入法、Chrome、Microsoft Edge（可选）、7-Zip、LibreOffice、SumatraPDF、VLC、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、腾讯会议等官方入口与 2027-01-02 核验版本，配套防流氓软件铁律、开荒顺序、隐私 / 启动项 / Defender 设置与验收表；只提供官网链接，不托管安装包，不推荐破解版、精简版、绿色修改版或激活工具。
+- **官方软件与开荒清单**：`docs/必备软件与开荒清单.md` 汇总豆包、微信、微信输入法、Chrome、Microsoft Edge（可选）、7-Zip、LibreOffice、SumatraPDF、VLC、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、腾讯会议、微软官方 VC++ / DirectX 运行库，以及编程工具链 Python 3.15.3、Git for Windows 2.56.1(2)、Visual Studio Code 1.151.1、Node.js 26.15.1 LTS、Eclipse Temurin JDK 25 LTS 等官方入口与 2027-01-02 核验版本，配套防流氓软件铁律、开荒顺序、编程工具安装与验证命令、隐私 / 启动项 / Defender 设置与验收表；只提供官网链接，不托管安装包，不推荐破解版、精简版、绿色修改版或激活工具。
 - **一键优化批处理**：`scripts/一键优化.bat` 先检查 `.NET 3.5` 并请求确认，再执行关闭休眠、按物理内存计算虚拟内存（初始 = 内存/2，最大 = 内存×1.5，带上下限）、搜索索引 / 遥测 / OneDrive 自启处理与电源计划切换（机型有高性能计划时切换；没有时保持当前计划并给出提示，不计警告）；休眠、虚拟内存、服务配置、电源计划与快速启动等关键步骤检查返回码并汇总警告。
 - **装完验收批处理**：`scripts/装完验收.bat` 通过 PowerShell CIM 汇总系统版本、硬件摘要（CPU / 内存）、固件模式（`firmware_type`：UEFI 或 Legacy）、磁盘分区样式（`PartitionStyle`：GPT 或 MBR）、分区与卷（`Get-Partition` / `Get-Volume`，便于核对保留数据分区仍在）、驱动状态、虚拟内存、休眠文件、磁盘、网络与激活状态，统一以 ANSI/GBK 写入同目录报告，避免 WMIC 混合编码乱码。
 - **A4 打印页**：`print/` 下 3 份 Markdown 速查卡，可直接转 PDF / 打印。
@@ -56,7 +56,7 @@
 | 检查 | 结果 |
 | --- | --- |
 | Python 校验脚本 `tests/check_kit.py`（必需文件、全量 Markdown UTF-8 与相对链接、软件清单外链官方域名白名单、批处理 GBK/GB18030 + CRLF、脚本关键静态断言、敏感模式扫描） | ✅ 通过 |
-| 文档与脚本一致性（Legacy + MBR / UEFI + GPT 双路线、低端机建议、特殊机型 / 保留数据模式、U 盘制作、OOBE 离线入口、安装顺序、`.NET 3.5` 前置检查、动态虚拟内存、验收报告编码与固件 / 分区信息、官方软件与开荒清单） | ✅ 已同步 |
+| 文档与脚本一致性（Legacy + MBR / UEFI + GPT 双路线、低端机建议、特殊机型 / 保留数据模式、U 盘制作、OOBE 离线入口、安装顺序、`.NET 3.5` 前置检查、动态虚拟内存、验收报告编码与固件 / 分区信息、官方软件与开荒清单、编程工具链） | ✅ 已同步 |
 | 小众机型画像静态核对（白牌 N5105 / 单盘 C·D·E / 无 TPM / Secure Boot 关闭 / 无有线网口 / Intel Wireless-AC 9461） | ✅ 已覆盖（画像级静态测试，不操作实机） |
 | 敏感信息模式扫描 | ✅ 0 命中 |
 | 实际重装系统 / 运行批处理 | ⏸ 未在真实 Windows 10 LTSC 2019 上执行；请在虚拟机 / 测试机验证 |
@@ -103,7 +103,7 @@ git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 | --- | --- |
 | `docs/装系统分步清单.md` | 从 U 盘制作、双路线 BIOS 设置到首次进桌面的完整中文步骤与低端机建议 |
 | `docs/驱动下载清单.md` | 驱动来源、核对方法与安装顺序 |
-| `docs/必备软件与开荒清单.md` | 2027-01-02 核验的最新官方必备软件、官方入口、防流氓软件铁律与开荒步骤 |
+| `docs/必备软件与开荒清单.md` | 2027-01-02 核验的最新官方必备软件（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin 编程工具链）、官方入口、防流氓软件铁律与开荒步骤 |
 | `scripts/一键优化.bat` | 管理员运行：`.NET 3.5` 前置检查、休眠、按内存计算虚拟内存、索引 / 遥测 / OneDrive、电源计划（支持时切高性能）等 |
 | `scripts/装完验收.bat` | 管理员运行：生成系统版本、CPU / 内存摘要、UEFI / Legacy 固件模式、GPT / MBR 分区样式、驱动、虚拟内存、休眠文件、磁盘、网络、激活状态验收报告（GBK） |
 | `print/打印页1-装机速查卡.md` | A4 装机速查卡 |
@@ -156,7 +156,7 @@ win10-ltsc2019-install-kit/
 | [docs/装系统分步清单.md](docs/装系统分步清单.md) | 主装机流程（整盘新建 / 保留数据模式） |
 | [docs/特殊机型适配.md](docs/特殊机型适配.md) | 白牌公模、N5105、单盘多分区保留数据、无有线网口、无 TPM / Secure Boot 关闭的专项适配 |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | 驱动来源与核对清单 |
-| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | 最新官方必备软件、官方入口、防流氓软件铁律与开荒步骤 |
+| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | 最新官方必备软件（含编程工具链）、官方入口、防流氓软件铁律与开荒步骤 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 仓库结构与脚本设计边界 |
 | [docs/TESTING.md](docs/TESTING.md) | 静态校验结果与手工验收边界 |
 | [docs/FAQ.md](docs/FAQ.md) | 装机、驱动、脚本编码与常见故障 |
@@ -168,7 +168,7 @@ win10-ltsc2019-install-kit/
 python tests/check_kit.py
 ```
 
-- 校验内容：必需文件存在、全量 Markdown 为 UTF-8 且相对链接有效、软件与开荒清单只使用官方域名白名单外链、`.bat` 为 GBK/GB18030 可解码且使用 CRLF、关键脚本静态断言（含 `.NET 3.5` 检查、动态虚拟内存、验收报告编码、无 WMIC 直写）、敏感模式扫描与版本号一致性。
+- 校验内容：必需文件存在、全量 Markdown 为 UTF-8 且相对链接有效、软件与开荒清单只使用官方域名白名单外链（含 `python.org`、`git-scm.com`、`code.visualstudio.com`、`nodejs.org`、`adoptium.net`）、`.bat` 为 GBK/GB18030 可解码且使用 CRLF、关键脚本静态断言（含 `.NET 3.5` 检查、动态虚拟内存、验收报告编码、无 WMIC 直写）、敏感模式扫描与版本号一致性。
 - 修改 `.bat` 时请使用支持 GBK 的编辑器并保持 CRLF；仓库 `.gitattributes` 对 `*.bat` 使用 `working-tree-encoding=GBK eol=crlf`：Git 中以 UTF-8 存储便于审阅，clone 检出时自动转换为 GBK + CRLF。若从网页单独下载 raw `.bat` 出现中文乱码，请改用 `git clone`，或用支持 GBK 的编辑器另存为 GBK。
 - CI 在 `windows-latest` 上运行 Python 校验，不执行批处理。
 
@@ -181,7 +181,7 @@ python tests/check_kit.py
 - 白牌公模 N5105（Jasper Lake）等较新平台装 LTSC 2019（1809）属于**有条件适配**：N5105 的核显在新版 Intel 官方驱动支持列表中不包含 1809，可能无法完整驱动显示 / 音频 / 芯片组；如可换系统，优先用 Windows 10 LTSC 2021（21H2）或 Win10 22H2；无有线网口必须提前离线准备 Wi-Fi 驱动；单盘多分区必须走保留数据模式，详见 [特殊机型适配.md](docs/特殊机型适配.md)。
 - 批处理脚本不会自动备份数据，也不会检查磁盘上的重要文件；重装与优化前必须自行备份。
 - 未在真实新装系统上执行自动化验收；`scripts/装完验收.bat` 的报告字段取决于 WMI / CIM 可用性与系统状态（`firmware_type` 在极少数环境可能为空，此时仍会输出磁盘 `PartitionStyle`）。
-- 软件清单版本核验于 2027-01-02，官网随时可能更新；LTSC 2019（1809）已停止主流支持，部分最新版软件可能不再兼容，若官方安装器拒绝请使用官网归档兼容版或升级系统，不要从第三方下载旧安装包。
+- 软件清单版本核验于 2027-01-02，官网随时可能更新；LTSC 2019（1809）已停止主流支持，部分最新版软件可能不再兼容，若官方安装器拒绝请使用官网归档兼容版或升级系统，不要从第三方下载旧安装包。编程工具（Python 3.15.3、Git for Windows 2.56.1(2)、Visual Studio Code 1.151.1、Node.js 26.15.1 LTS、Eclipse Temurin JDK 25 LTS）的兼容性以各自官网要求为准。
 - 软件清单不托管安装包，也无法替第三方软件未来版本的捆绑 / 弹窗行为作绝对保证；安装前核对数字签名，安装时选自定义并取消全部附赠，发现强制捆绑立即退出并向 Issue 反馈。
 
 ### 贡献与反馈
@@ -206,7 +206,7 @@ python tests/check_kit.py
 
 - a step-by-step Chinese guide from USB creation (Rufus; Legacy + MBR and UEFI + GPT routes), BIOS settings and partitioning through installation, OOBE, first login, troubleshooting, low-end hardware guidance and data-preserving setup on multi-partition disks;
 - a driver download and verification checklist with official-source, older-hardware and install-order guidance;
-- an official software and first-boot checklist (verified 2027-01-02) with official download pages, anti-bundleware rules and a complete post-install first-boot workflow;
+- an official software and first-boot checklist (verified 2027-01-02, including a Python / Git / Visual Studio Code / Node.js / Eclipse Temurin JDK programming toolchain) with official download pages, anti-bundleware rules and a complete post-install first-boot workflow;
 - two elevated batch scripts: one-click tuning (`.NET 3.5` precheck, hibernation, RAM-aware page file, search indexing / telemetry / OneDrive startup, power plan — switches to High Performance when available, otherwise keeps the current plan) and post-install acceptance (writes a GBK text report with CPU / RAM summary, firmware mode and disk partition style);
 - three printable A4 quick cards: setup steps (both routes), troubleshooting table and software / first-boot checklist.
 
@@ -217,7 +217,7 @@ The repo contains text guides, reviewable batch scripts (GBK-encoded), a Python 
 - **Step-by-step setup guide**: `docs/装系统分步清单.md` covers boot-media creation (Rufus; Legacy + MBR and UEFI + GPT routes), both BIOS configurations, clean-disk and **data-preserving** partition modes, installation, OOBE, first login, troubleshooting and low-end / older-hardware recommendations.
 - **Special-machine & data-preserving guide**: `docs/特殊机型适配.md` covers white-label N5105 / Jasper Lake machines, formatting only C on a single disk split into C/D/E, no TPM / Secure Boot off, offline Intel Wireless-AC 9461 Wi-Fi driver preparation, white-label AMI boot-key candidates and LTSC 2019 graphics-driver risk.
 - **Driver checklist**: `docs/驱动下载清单.md` lists official sources, verification methods, install order and older-hardware notes.
-- **Official software & first-boot checklist**: `docs/必备软件与开荒清单.md` (Chinese) covers Doubao, WeChat, WeChat Input Method, Chrome, Microsoft Edge (optional), 7-Zip, LibreOffice, SumatraPDF, VLC, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent and Tencent Meeting with official download pages and versions verified on 2027-01-02, plus anti-bundleware rules, first-boot order, privacy / startup / Defender settings and an acceptance table. It links to official sites only — no installers are hosted, and no cracked, lite, modified or activation tools are recommended.
+- **Official software & first-boot checklist**: `docs/必备软件与开荒清单.md` (Chinese) covers Doubao, WeChat, WeChat Input Method, Chrome, Microsoft Edge (optional), 7-Zip, LibreOffice, SumatraPDF, VLC, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent, Tencent Meeting, Microsoft official VC++ / DirectX runtimes, plus a programming toolchain — Python 3.15.3, Git for Windows 2.56.1(2), Visual Studio Code 1.151.1, Node.js 26.15.1 LTS and Eclipse Temurin JDK 25 LTS — with official download pages and versions verified on 2027-01-02, plus anti-bundleware rules, first-boot order, programming-tool install and verification commands, privacy / startup / Defender settings and an acceptance table. It links to official sites only — no installers are hosted, and no cracked, lite, modified or activation tools are recommended.
 - **One-click tuning batch**: `scripts/一键优化.bat` checks `.NET 3.5` and asks for confirmation first, then disables hibernation, computes a RAM-aware page file (initial = RAM/2, max = RAM×1.5 with bounds), handles search indexing / telemetry / OneDrive startup and selects the High Performance power plan when the machine provides it (otherwise keeps the current plan with a notice, not a warning); key steps (hibernation, page file, service config, power plan, Fast Startup) check exit codes and summarize warnings.
 - **Acceptance batch**: `scripts/装完验收.bat` collects OS build, hardware summary (CPU / RAM), firmware mode (`firmware_type`: UEFI or Legacy), disk partition style (`PartitionStyle`: GPT or MBR), partitions and volumes (`Get-Partition` / `Get-Volume`, useful to confirm preserved data partitions), driver status, page file, hibernation file, disks, network and activation state through PowerShell CIM and writes a consistent ANSI/GBK report beside the script (no raw WMIC redirection).
 - **A4 print pages**: three Markdown quick cards under `print/` ready for PDF export / printing.
@@ -230,7 +230,7 @@ Pre-release checks (see [docs/TESTING.md](docs/TESTING.md)):
 | Check | Result |
 | --- | --- |
 | Python checker `tests/check_kit.py` (required files, UTF-8 and relative links for all Markdown, official-domain allowlist for software links, GBK/GB18030 + CRLF batch files, key script assertions, secret-pattern scan) | ✅ Passed |
-| Doc/script consistency (Legacy + MBR / UEFI + GPT routes, low-end guidance, special-machine / data-preserving mode, USB creation, OOBE offline entry, install order, `.NET 3.5` precheck, RAM-aware page file, report encoding plus firmware / partition info, official software & first-boot checklist) | ✅ Synced |
+| Doc/script consistency (Legacy + MBR / UEFI + GPT routes, low-end guidance, special-machine / data-preserving mode, USB creation, OOBE offline entry, install order, `.NET 3.5` precheck, RAM-aware page file, report encoding plus firmware / partition info, official software & first-boot checklist, programming toolchain) | ✅ Synced |
 | Static niche-machine profile check (white-label N5105 / single disk C·D·E / no TPM / Secure Boot off / Wi-Fi only / Intel Wireless-AC 9461) | ✅ Covered (profile-level static test; no real-machine operation) |
 | Sensitive-data pattern scan | ✅ 0 hits |
 | Actually reinstalling Windows / running the batch files | ⏸ Not run on a real Windows 10 LTSC 2019 host; validate in a VM or lab machine |
@@ -277,7 +277,7 @@ See `print/打印页2-故障对照表.md` for troubleshooting details.
 | --- | --- |
 | `docs/装系统分步清单.md` | Complete Chinese walkthrough from USB creation and both BIOS routes to first login, plus low-end guidance |
 | `docs/驱动下载清单.md` | Driver sources, verification and install order |
-| `docs/必备软件与开荒清单.md` | Official latest software (verified 2027-01-02), official links, anti-bundleware rules and first-boot workflow (Chinese) |
+| `docs/必备软件与开荒清单.md` | Official latest software incl. programming toolchain (verified 2027-01-02), official links, anti-bundleware rules and first-boot workflow (Chinese) |
 | `scripts/一键优化.bat` | Elevated tuning: `.NET 3.5` precheck, hibernation, RAM-aware page file, indexing/telemetry/OneDrive, power plan (High Performance when available) |
 | `scripts/装完验收.bat` | Elevated acceptance report (GBK): OS build, CPU / RAM summary, UEFI / Legacy firmware mode, GPT / MBR partition style, drivers, page file, hibernation file, disks, network, activation state |
 | `print/打印页1-装机速查卡.md` | A4 setup quick card |
@@ -329,7 +329,7 @@ win10-ltsc2019-install-kit/
 | [docs/装系统分步清单.md](docs/装系统分步清单.md) | Main installation walkthrough (clean-disk / data-preserving modes) |
 | [docs/特殊机型适配.md](docs/特殊机型适配.md) | White-label / N5105 / single-disk multi-partition / Wi-Fi-only / no-TPM / Secure-Boot-off adaptations |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | Driver sources and verification checklist |
-| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | Official latest software, official links, anti-bundleware rules and first-boot workflow (Chinese) |
+| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | Official latest software incl. programming toolchain, official links, anti-bundleware rules and first-boot workflow (Chinese) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Repository layout and script design boundaries |
 | [docs/TESTING.md](docs/TESTING.md) | Static check results and manual acceptance scope |
 | [docs/FAQ.md](docs/FAQ.md) | Setup, drivers, script encoding and troubleshooting |
@@ -341,7 +341,7 @@ win10-ltsc2019-install-kit/
 python tests/check_kit.py
 ```
 
-- Checks: required files exist, all Markdown decodes as UTF-8 with valid relative links, software links use the official-domain allowlist, `.bat` files decode as GBK/GB18030 and use CRLF, key script assertions (`.NET 3.5` check, RAM-aware page file, report encoding, no raw WMIC writes), secret-pattern scan and version consistency.
+- Checks: required files exist, all Markdown decodes as UTF-8 with valid relative links, software links use the official-domain allowlist (including `python.org`, `git-scm.com`, `code.visualstudio.com`, `nodejs.org` and `adoptium.net`), `.bat` files decode as GBK/GB18030 and use CRLF, key script assertions (`.NET 3.5` check, RAM-aware page file, report encoding, no raw WMIC writes), secret-pattern scan and version consistency.
 - Edit `.bat` files with a GBK-aware editor and keep CRLF; `.gitattributes` uses `working-tree-encoding=GBK eol=crlf` for `*.bat`: Git stores UTF-8 for review and checks out GBK + CRLF on clone. If a single raw `.bat` downloaded from the web looks garbled, use `git clone` or re-save it as GBK in a GBK-aware editor.
 - CI runs the Python checker on `windows-latest`; batch files are never executed.
 
@@ -354,7 +354,7 @@ python tests/check_kit.py
 - White-label N5105 (Jasper Lake) and similar newer platforms running LTSC 2019 (1809) are **conditionally supported**: Intel's newer official graphics driver support table does not include 1809, so display / audio / chipset drivers may be incomplete; prefer Windows 10 LTSC 2021 (21H2) or Win10 22H2 when possible; Wi-Fi-only machines require an offline wireless driver; single-disk multi-partition machines must use the data-preserving mode — see [特殊机型适配.md](docs/特殊机型适配.md).
 - Batch scripts do not back up data or check for important files; back up before reinstalling or tuning.
 - Automated acceptance was not run on a freshly installed system; report fields from `scripts/装完验收.bat` depend on WMI/CIM availability and system state (`firmware_type` may be blank in rare environments, while disk `PartitionStyle` is still reported).
-- Software versions were verified on 2027-01-02 and may change any time; Windows 10 LTSC 2019 (1809) is past mainstream support, so some latest releases may no longer be compatible. If the official installer refuses to run, use an archived compatible build from the official site or upgrade Windows — never download old installers from third-party sites.
+- Software versions were verified on 2027-01-02 and may change any time; Windows 10 LTSC 2019 (1809) is past mainstream support, so some latest releases may no longer be compatible. If the official installer refuses to run, use an archived compatible build from the official site or upgrade Windows — never download old installers from third-party sites. Compatibility of the programming tools (Python 3.15.3, Git for Windows 2.56.1(2), Visual Studio Code 1.151.1, Node.js 26.15.1 LTS, Eclipse Temurin JDK 25 LTS) is subject to each vendor's official requirements.
 - The software list hosts no installers and cannot make an absolute guarantee about future bundling or pop-up behavior of third-party releases; verify digital signatures, use custom install and clear every bundled option, and exit immediately if forced bundling appears. Report issues via GitHub Issues.
 
 ### Contributing & Feedback

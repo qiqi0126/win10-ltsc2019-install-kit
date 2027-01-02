@@ -1,5 +1,23 @@
 # Changelog · 更新日志
 
+## 1.0.5 — 2027-01-02
+
+### 中文
+
+- **补全编程工具链与官方必备软件**：在 `docs/必备软件与开荒清单.md` 新增 1.5 节「编程与开发工具」，补充 Python 3.15.3（`python.org`）、Git for Windows 2.56.1(2)（`git-scm.com`）、Visual Studio Code 1.151.1（`code.visualstudio.com`）、Node.js 26.15.1 LTS（`nodejs.org`）、Eclipse Temurin JDK 25 LTS 25.0.5.1+2（`adoptium.net`）的官方入口、核验版本、安装选项与验证命令；原有豆包、微信、微信输入法、Chrome、7-Zip、LibreOffice、SumatraPDF、VLC、腾讯会议、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、Microsoft Edge（可选）与微软官方运行库全部保留并核对，全部只给官网入口，不收破解版 / 精简版 / 绿色修改版 / 激活工具。
+- **开荒流程加入编程工具安装与验收**：`docs/必备软件与开荒清单.md` 的 2.6 / 2.7 / 2.9 节新增编程工具安装顺序与验收项，并新增 2.11 节，明确 Python 勾选 `Add python.exe to PATH`、VS Code 勾选 Add to PATH 与仅用官方 Marketplace、Git 的 PATH 与默认编辑器选项、Node.js 不勾选自动安装额外工具、Temurin JDK 的 MSI 安装与 `JAVA_HOME` 检查，以及 `python --version` / `git --version` / `code --version` / `node -v` / `npm -v` / `java -version` / `javac -version` 统一验收命令。
+- **文档、打印页与 FAQ 同步**：`docs/装系统分步清单.md` §⑩ / §⑪、`print/打印页3-软件清单.md`、`docs/FAQ.md` 中英文、`docs/TESTING.md`、`docs/ARCHITECTURE.md`、`SECURITY.md`、`AGENTS.md` 与 `README.md` 中英文同步新增编程工具链；打印页 3 增加 5 项编程工具速查行与验收提示。
+- **扩充静态校验**：`tests/check_kit.py` 的官方域名白名单加入 `python.org`、`git-scm.com`、`code.visualstudio.com`、`nodejs.org`、`adoptium.net`，并断言软件清单 / 打印页 / FAQ / README 中的编程工具、版本号、官方入口与验证命令；版本一致性更新至 1.0.5。
+- 本版仅依据 2027-01-02 官方页面核对版本与官方下载入口，并完成静态校验；**未在真实 Windows 10 LTSC 2019 上逐款下载安装上述编程工具**，1809 兼容性以各官网安装器与支持说明为准，详见 `docs/TESTING.md`。
+
+### English
+
+- **Expanded programming toolchain and official essential software**: added section 1.5 “Programming & development tools” to `docs/必备软件与开荒清单.md`, covering Python 3.15.3 (`python.org`), Git for Windows 2.56.1(2) (`git-scm.com`), Visual Studio Code 1.151.1 (`code.visualstudio.com`), Node.js 26.15.1 LTS (`nodejs.org`) and Eclipse Temurin JDK 25 LTS 25.0.5.1+2 (`adoptium.net`) with official links, verified versions, install options and verification commands; all previous entries — Doubao, WeChat, WeChat Input Method, Chrome, 7-Zip, LibreOffice, SumatraPDF, VLC, Tencent Meeting, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent, Microsoft Edge (optional) and Microsoft official runtimes — were reviewed and retained, with official links only and no cracked, lite, modified or activation tools.
+- **Programming tools in first-boot setup and acceptance**: updated sections 2.6 / 2.7 / 2.9 and added section 2.11, covering Python's `Add python.exe to PATH`, VS Code's Add to PATH and official Marketplace only, Git PATH and default editor choices, Node.js automatic extra-tools opt-out, Temurin JDK MSI and `JAVA_HOME` checks, plus a unified verification list: `python --version`, `git --version`, `code --version`, `node -v`, `npm -v`, `java -version` and `javac -version`.
+- **Docs, print card and FAQ synced**: updated `docs/装系统分步清单.md` §⑩ / §⑪, `print/打印页3-软件清单.md`, `docs/FAQ.md` (Chinese and English), `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `SECURITY.md`, `AGENTS.md` and both language sections of `README.md`; print page 3 now has five compact programming-tool rows and verification hints.
+- **Expanded static checks**: added `python.org`, `git-scm.com`, `code.visualstudio.com`, `nodejs.org` and `adoptium.net` to the official-domain allowlist in `tests/check_kit.py`, with assertions for programming tools, versions, official links and verification commands across the software checklist / print page / FAQ / README; version consistency bumped to 1.0.5.
+- This release verified versions and official download pages on 2027-01-02 and passed static checks only; **none of the programming tools were downloaded and installed on a real Windows 10 LTSC 2019 host**. Compatibility with 1809 is subject to each vendor's installer and support notes — see `docs/TESTING.md`.
+
 ## 1.0.4 — 2027-01-02
 
 ### 中文
