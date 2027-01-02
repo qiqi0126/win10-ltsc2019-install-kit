@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <strong>面向 Windows 10 Enterprise LTSC 2019 x64 的分步装机清单、驱动核对、一键优化、验收脚本与 A4 速查页。</strong><br>
-  <strong>Step-by-step setup guides, driver checklists, one-click tuning, acceptance checks and printable A4 quick cards for Windows 10 Enterprise LTSC 2019 x64.</strong>
+  <strong>面向 Windows 10 Enterprise LTSC 2019 x64 的分步装机清单（Legacy + MBR / UEFI + GPT 双路线，含低端机适配）、驱动核对、一键优化、验收脚本、官方软件与开荒清单及 A4 速查页。</strong><br>
+  <strong>Step-by-step setup guides (Legacy + MBR and UEFI + GPT routes, with low-end hardware guidance), driver checklists, one-click tuning, acceptance checks, official software / first-boot checklist and printable A4 quick cards for Windows 10 Enterprise LTSC 2019 x64.</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2563EB.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Version: v1.0.0" src="https://img.shields.io/badge/version-v1.0.0-7C3AED.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version: v1.0.3" src="https://img.shields.io/badge/version-v1.0.3-7C3AED.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Platform: Windows 10 LTSC 2019 x64" src="https://img.shields.io/badge/platform-Windows%2010%20LTSC%202019%20x64-0078D6.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Runtime: Batch + PowerShell" src="https://img.shields.io/badge/runtime-Batch%20%2B%20PowerShell-5391FE.svg"></a>
   <a href="docs/ARCHITECTURE.md"><img alt="Stack: Setup Docs + Tuning + Print" src="https://img.shields.io/badge/stack-Setup%20Docs%20%2B%20Tuning%20%2B%20Print-512BD4.svg"></a>
@@ -30,38 +30,42 @@
 
 **Win10 LTSC 2019 Install Kit（Windows 10 Enterprise LTSC 2019 装机与优化套件）** 是一套面向简体中文环境、适用于 x64 版 Windows 10 Enterprise LTSC 2019 的装机资料与批处理脚本合集：
 
-- 中文分步文档：从准备 U 盘、BIOS 设置、安装到首次进桌面；
-- 驱动下载与核对清单：官方来源、安装顺序与验证方法；
-- 两个管理员批处理脚本：一键优化（`.NET 3.5` 检查、休眠、虚拟内存、搜索索引 / 遥测 / OneDrive 自启、电源计划）与装完验收（生成文本报告）；
-- 三页 A4 打印速查卡：装机步骤、故障对照表与软件清单建议。
+- 中文分步文档：从制作启动 U 盘、Legacy + MBR / UEFI + GPT 双路线选择、BIOS 设置、安装到首次进桌面，并含低端机 / 老机器适配建议；
+- 驱动下载与核对清单：官方来源、老机 / 低端机驱动说明、安装顺序与验证方法；
+- 官方必备软件与开荒清单：2027-01-02 核验的最新官方版本、官方入口、防流氓软件铁律与进桌面后的开荒步骤；
+- 两个管理员批处理脚本：一键优化（`.NET 3.5` 前置检查、休眠、按物理内存计算虚拟内存、搜索索引 / 遥测 / OneDrive 自启、电源计划——支持时切高性能，不支持则保持当前）与装完验收（生成 GBK 文本报告，含 CPU / 内存摘要、固件模式与磁盘分区样式）；
+- 三页 A4 打印速查卡：装机步骤（含双路线）、故障对照表与软件 / 开荒速查。
 
-仓库只包含文字文档与可审阅的批处理脚本（GBK 编码），不包含任何 ISO、驱动二进制或真实机器信息。
+仓库只包含文字文档、可审阅的批处理脚本（GBK 编码）、Python 静态校验脚本与图标，不包含任何 ISO、驱动二进制、软件安装包或真实机器信息。
 
 ### 核心特性
 
-- **分步装机清单**：`docs/装系统分步清单.md` 覆盖启动介质制作、BIOS / UEFI 设置、分区、安装、首次进入桌面与收尾。
-- **驱动核对清单**：`docs/驱动下载清单.md` 列出官方来源、核对方式与安装顺序建议。
-- **一键优化批处理**：`scripts/一键优化.bat` 提供 `.NET 3.5` 提示、关闭休眠、虚拟内存设置、搜索索引 / 遥测 / OneDrive 自启处理与高性能电源计划切换。
-- **装完验收批处理**：`scripts/装完验收.bat` 汇总系统版本、驱动状态、虚拟内存、磁盘与网络信息到同目录文本报告。
+- **分步装机清单**：`docs/装系统分步清单.md` 覆盖启动 U 盘制作（Rufus，Legacy + MBR 与 UEFI + GPT 双路线）、两套 BIOS 设置、两种分区布局、安装、OOBE、首次进入桌面与排障，并附低端机 / 老机器适配建议。
+- **驱动核对清单**：`docs/驱动下载清单.md` 列出官方来源、核对方式、安装顺序与老机驱动说明。
+- **官方软件与开荒清单**：`docs/必备软件与开荒清单.md` 汇总豆包、微信、微信输入法、Chrome、Microsoft Edge（可选）、7-Zip、LibreOffice、SumatraPDF、VLC、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、腾讯会议等官方入口与 2027-01-02 核验版本，配套防流氓软件铁律、开荒顺序、隐私 / 启动项 / Defender 设置与验收表；只提供官网链接，不托管安装包，不推荐破解版、精简版、绿色修改版或激活工具。
+- **一键优化批处理**：`scripts/一键优化.bat` 先检查 `.NET 3.5` 并请求确认，再执行关闭休眠、按物理内存计算虚拟内存（初始 = 内存/2，最大 = 内存×1.5，带上下限）、搜索索引 / 遥测 / OneDrive 自启处理与电源计划切换（机型有高性能计划时切换；没有时保持当前计划并给出提示，不计警告）；休眠、虚拟内存、服务配置、电源计划与快速启动等关键步骤检查返回码并汇总警告。
+- **装完验收批处理**：`scripts/装完验收.bat` 通过 PowerShell CIM 汇总系统版本、硬件摘要（CPU / 内存）、固件模式（`firmware_type`：UEFI 或 Legacy）、磁盘分区样式（`PartitionStyle`：GPT 或 MBR）、驱动状态、虚拟内存、休眠文件、磁盘、网络与激活状态，统一以 ANSI/GBK 写入同目录报告，避免 WMIC 混合编码乱码。
 - **A4 打印页**：`print/` 下 3 份 Markdown 速查卡，可直接转 PDF / 打印。
 - **通用脱敏模板**：全部文档使用通用步骤与占位示例，不含任何真实账号、序列号、设备名或密钥。
 
-### 实测验证摘要
+### 发布前校验摘要
 
 发布前校验（详见 [docs/TESTING.md](docs/TESTING.md)）：
 
 | 检查 | 结果 |
 | --- | --- |
-| Python 校验脚本 `tests/check_kit.py`（文件完整、文档 UTF-8、批处理 GBK / GB18030 可解码） | ✅ 通过 |
-| 文档交叉引用修正（移除对不存在的旧文档的引用） | ✅ 已修正为 README 与本清单 / 驱动清单 |
-| 敏感信息扫描 | ✅ 0 命中 |
-| 实际重装系统 / 运行批处理 | ⏸ 发布前不在真机重装或执行修改系统的批处理；请在虚拟机 / 测试机验证 |
+| Python 校验脚本 `tests/check_kit.py`（必需文件、全量 Markdown UTF-8 与相对链接、软件清单外链官方域名白名单、批处理 GBK/GB18030 + CRLF、脚本关键静态断言、敏感模式扫描） | ✅ 通过 |
+| 文档与脚本一致性（Legacy + MBR / UEFI + GPT 双路线、低端机建议、U 盘制作、OOBE 离线入口、安装顺序、`.NET 3.5` 前置检查、动态虚拟内存、验收报告编码与固件 / 分区信息、官方软件与开荒清单） | ✅ 已同步 |
+| 敏感信息模式扫描 | ✅ 0 命中 |
+| 实际重装系统 / 运行批处理 | ⏸ 未在真实 Windows 10 LTSC 2019 上执行；请在虚拟机 / 测试机验证 |
 
 ### 系统要求 / Requirements
 
-- **目标系统**：Windows 10 Enterprise LTSC 2019 x64（简体中文）
-- **安装环境**：可正常使用的 Windows 电脑（制作 U 盘时不要把目标 U 盘当存储盘）、8 GB 以上 U 盘、可联网的设备
-- **脚本运行**：管理员权限批处理（脚本开头使用 `fltmc` 检查权限）
+- **目标系统**：Windows 10 Enterprise LTSC 2019 x64（简体中文），自带 Windows PowerShell 5.1
+- **安装环境**：可正常使用的 Windows 电脑（制作 U 盘时不要把目标 U 盘当存储盘）、8 GB 以上 U 盘（还要放驱动 / 软件建议 16 GB 以上）、可联网的设备
+- **机型适配**：老机 / 新机按固件选择 **Legacy + MBR** 或 **UEFI + GPT** 路线，两条路线不能混用；x64 镜像要求设备支持 Intel / AMD 的 x86-64 架构，极少数仅支持 32 位 UEFI 的早期平板 / 上网本以及 ARM64 设备不适用
+- **低端机**：2GB 内存可安装但较卡，4GB 内存 / 机械硬盘可轻办公；建议加内存、换 SSD 并参考主清单末尾的低端机适配建议
+- **脚本运行**：管理员权限批处理（脚本开头使用 `fltmc` 检查权限；`装完验收.bat` 非管理员也可运行，但部分信息可能读取不全）
 - **注意**：脚本使用 `chcp 936` 与 GBK 编码，编辑时请保持编码以免中文乱码
 
 ### 安装与启用
@@ -72,20 +76,21 @@
 git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 ```
 
-2. 阅读 `docs/装系统分步清单.md` 与 `docs/驱动下载清单.md`，按顺序准备 U 盘、下载官方镜像与 `.NET 3.5` 离线源（如需要）。
-3. 安装完成后，将 `scripts/` 整个目录复制到新系统（保持两个 `.bat` 在同一文件夹）。
-4. 分别右键 `scripts\一键优化.bat` 与 `scripts\装完验收.bat`，选择“以管理员身份运行”；先阅读脚本内容再执行。
-5. 如需纸质清单，把 `print/` 下的 Markdown 导出 PDF 后按 A4 打印。
+2. 阅读 `docs/装系统分步清单.md`、`docs/驱动下载清单.md` 与 `docs/必备软件与开荒清单.md`，按顺序准备 U 盘、从合法渠道获取 LTSC 2019 x64 ISO 镜像与 `.NET 3.5` 离线源（LTSC 2019 ISO 通常自带 `sources\sxs`，请以实际镜像为准）。
+3. 安装完成后，将 `scripts/` 整个目录复制到新系统（例如桌面；保持两个 `.bat` 在同一文件夹）。
+4. 阅读并了解两个脚本：`scripts\一键优化.bat` 会先检查 `.NET 3.5` 并列出将修改的设置，确认后才执行；`scripts\装完验收.bat` 用于生成 `验收报告.txt`。实际运行时按下一步的开荒顺序执行；先阅读脚本内容再执行。
+5. 按 `docs/必备软件与开荒清单.md` 完成开荒与官方软件安装：进桌面先确认系统 / 激活并创建初始还原点，再打满 Windows Update、做隐私 / 基础设置、启用 `.NET 3.5`、装驱动与运行库、运行一键优化与验收；验收通过后安装官方软件并收尾。只从官网下载，安装选自定义并取消全部附赠；不装任何卫士 / 管家 / 清理 / 加速 / 壁纸 / 导航类软件。
+6. 如需纸质清单，把 `print/` 下的 Markdown 导出 PDF 后按 A4 打印。
 
 ### 快速开始
 
 ```text
-1) 用官方媒体创建工具或其他可信方式制作安装 U 盘（覆盖前先备份数据）
-2) 按 docs/装系统分步清单.md 设置 BIOS / UEFI → 分区 → 安装 → 首次进桌面
-3) 按 docs/驱动下载清单.md 安装芯片组 / 显卡 / 网卡 / 声卡等官方驱动
-4) 需要 .NET 3.5 时，用 DISM 指向离线源启用（见文档）
-5) 管理员运行 scripts\一键优化.bat
-6) 管理员运行 scripts\装完验收.bat，查看同目录生成的验收报告
+1) 用 Rufus 等可信工具按目标机型选择 Legacy + MBR 或 UEFI + GPT 制作安装 U 盘（覆盖前先备份数据）
+2) 按 docs/装系统分步清单.md 选择对应路线的 BIOS 设置 → 分区 → 安装 → OOBE 进桌面
+3) 按 docs/必备软件与开荒清单.md 先确认系统/激活（winver、slmgr.vbs /xpr）并创建初始还原点
+4) 打满 Windows Update → 做隐私 / 基础设置 → 管理员 DISM 用 ISO 或 U 盘 sources\sxs 离线启用 .NET 3.5（见 docs/驱动下载清单.md 第 6 节）→ 装官方驱动与运行库
+5) 管理员运行 scripts\一键优化.bat（先检查 .NET 3.5，确认后执行）→ 重启 → 运行 scripts\装完验收.bat，查看同目录验收报告
+6) 验收通过后按 docs/必备软件与开荒清单.md 安装官方软件（只从官网下载，自定义安装并取消全部附赠）→ 清理启动项 / Defender 复查 → 创建「开荒完成」还原点并备份
 ```
 
 更多细节和故障对照见 `print/打印页2-故障对照表.md`。
@@ -94,24 +99,27 @@ git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 
 | 文件 / 脚本 | 作用 |
 | --- | --- |
-| `docs/装系统分步清单.md` | 从 U 盘制作到首次进桌面的完整中文步骤 |
+| `docs/装系统分步清单.md` | 从 U 盘制作、双路线 BIOS 设置到首次进桌面的完整中文步骤与低端机建议 |
 | `docs/驱动下载清单.md` | 驱动来源、核对方法与安装顺序 |
-| `scripts/一键优化.bat` | 管理员运行：`.NET 3.5`、休眠、虚拟内存、索引 / 遥测 / OneDrive、电源计划等 |
-| `scripts/装完验收.bat` | 管理员运行：生成系统版本、驱动、虚拟内存、磁盘、网络验收报告 |
+| `docs/必备软件与开荒清单.md` | 2027-01-02 核验的最新官方必备软件、官方入口、防流氓软件铁律与开荒步骤 |
+| `scripts/一键优化.bat` | 管理员运行：`.NET 3.5` 前置检查、休眠、按内存计算虚拟内存、索引 / 遥测 / OneDrive、电源计划（支持时切高性能）等 |
+| `scripts/装完验收.bat` | 管理员运行：生成系统版本、CPU / 内存摘要、UEFI / Legacy 固件模式、GPT / MBR 分区样式、驱动、虚拟内存、休眠文件、磁盘、网络、激活状态验收报告（GBK） |
 | `print/打印页1-装机速查卡.md` | A4 装机速查卡 |
-| `print/打印页2-故障对照表.md` | 常见启动 / 驱动 / 激活类故障对照 |
-| `print/打印页3-软件清单.md` | 通用软件分类建议清单 |
+| `print/打印页2-故障对照表.md` | 常见启动 / 安装 / 驱动类故障对照 |
+| `print/打印页3-软件清单.md` | 官方软件与开荒速查卡（打印页 3） |
 | `python tests/check_kit.py` | 文档与脚本静态校验（CI 使用） |
 
 ### 架构总览
 
-仓库按用途分为三层：`docs/` 是可执行的主流程文档，`scripts/` 是安装后的两个管理员批处理，`print/` 是面向打印的摘要卡；`tests/check_kit.py` 与 CI 负责文档编码、必需文件、批处理编码与失效引用检查。详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+仓库按用途分为三层：`docs/` 是可执行的主流程与核对清单（含双引导路线、低端机建议与官方软件开荒清单），`scripts/` 是安装后的两个管理员批处理，`print/` 是面向打印的摘要卡；`tests/check_kit.py` 与 CI 负责文件完整性、Markdown UTF-8 与相对链接、软件清单外链官方域名白名单、批处理 GBK 编码与 CRLF、关键脚本静态断言及敏感模式检查。详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ### 安全与可靠性
 
 - 安装过程会清空目标磁盘，请先备份所有数据并确认启动盘选择正确。
 - 仓库不附带 ISO、驱动或激活工具；请只从官方或可信来源获取系统镜像与驱动。
-- 两个批处理修改系统设置（休眠、虚拟内存、服务 / 计划任务自启、电源计划等），请先阅读脚本并按需修改后再运行。
+- 软件清单只给官方入口，不托管安装包、不提供网盘分流；不推荐破解版、精简版、绿色修改版或激活工具。第三方官网可能带推广位或安装器附带勾选，务必自定义安装并取消全部附赠，核对数字签名；`驱动总裁` 仅作缺驱动时的应急工具且只装本体。
+- `一键优化.bat` 会修改系统设置（休眠、虚拟内存、服务 / 计划任务自启、电源计划等），运行前会列出改动并等待确认；请先阅读脚本，恢复方法见 [docs/FAQ.md](docs/FAQ.md)。电源计划仅在机型提供高性能计划时切换，否则保持当前计划并提示。
+- `装完验收.bat` 只读取系统信息并在脚本同目录写入报告，不修改系统设置。
 - 所有文档与脚本均由通用步骤构成，不包含真实主机、用户、序列号或密钥。
 - 若设备使用 BitLocker / 设备加密，重装前请先备份恢复密钥并解密，避免数据不可恢复。
 
@@ -121,7 +129,8 @@ git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 win10-ltsc2019-install-kit/
 ├── docs/
 │   ├── 装系统分步清单.md
-│   └── 驱动下载清单.md
+│   ├── 驱动下载清单.md
+│   └── 必备软件与开荒清单.md
 ├── scripts/
 │   ├── 一键优化.bat          # GBK 编码，管理员运行
 │   └── 装完验收.bat          # GBK 编码，管理员运行
@@ -130,7 +139,7 @@ win10-ltsc2019-install-kit/
 │   ├── 打印页2-故障对照表.md
 │   └── 打印页3-软件清单.md
 ├── tests/check_kit.py        # 静态校验脚本（CI）
-├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md
+├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md · docs/必备软件与开荒清单.md
 ├── assets/icon.png
 ├── .github/workflows/ci.yml
 ├── LICENSE · SECURITY.md · CONTRIBUTING.md · CHANGELOG.md · AGENTS.md
@@ -143,6 +152,7 @@ win10-ltsc2019-install-kit/
 | --- | --- |
 | [docs/装系统分步清单.md](docs/装系统分步清单.md) | 主装机流程 |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | 驱动来源与核对清单 |
+| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | 最新官方必备软件、官方入口、防流氓软件铁律与开荒步骤 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 仓库结构与脚本设计边界 |
 | [docs/TESTING.md](docs/TESTING.md) | 静态校验结果与手工验收边界 |
 | [docs/FAQ.md](docs/FAQ.md) | 装机、驱动、脚本编码与常见故障 |
@@ -154,17 +164,20 @@ win10-ltsc2019-install-kit/
 python tests/check_kit.py
 ```
 
-- 校验内容：必需文件存在、Markdown 为 UTF-8、`.bat` 能用 GBK / GB18030 解码且非空、关键交叉引用不指向不存在的文档、`README` / `LICENSE` / 安全文档齐全。
-- 修改 `.bat` 时请使用支持 GBK 的编辑器并保持 CRLF；仓库 `.gitattributes` 已声明 `*.bat text eol=crlf`。
+- 校验内容：必需文件存在、全量 Markdown 为 UTF-8 且相对链接有效、软件与开荒清单只使用官方域名白名单外链、`.bat` 为 GBK/GB18030 可解码且使用 CRLF、关键脚本静态断言（含 `.NET 3.5` 检查、动态虚拟内存、验收报告编码、无 WMIC 直写）、敏感模式扫描与版本号一致性。
+- 修改 `.bat` 时请使用支持 GBK 的编辑器并保持 CRLF；仓库 `.gitattributes` 对 `*.bat` 使用 `working-tree-encoding=GBK eol=crlf`：Git 中以 UTF-8 存储便于审阅，clone 检出时自动转换为 GBK + CRLF。若从网页单独下载 raw `.bat` 出现中文乱码，请改用 `git clone`，或用支持 GBK 的编辑器另存为 GBK。
 - CI 在 `windows-latest` 上运行 Python 校验，不执行批处理。
 
 ### 已知限制与注意事项
 
 - 仅面向简体中文 Windows 10 Enterprise LTSC 2019 x64；Windows 11、其他 LTSC 版本或其他语言版本的菜单名称与组件可能不同。
 - 未提供 ISO、驱动、激活工具或其他二进制文件，需要自行准备合法来源。
-- 文档中的 BIOS 按键、菜单名与分区布局因主板 / 固件而异，请以实际设备为准。
+- 文档中的 BIOS 按键、菜单名与分区布局因主板 / 固件而异，请以实际设备为准；Legacy + MBR 与 UEFI + GPT 两条路线必须与其制作参数、BIOS 设置、启动项和分区表保持一致，不能混用。
+- 仅支持 x64：极少数只提供 32 位 UEFI 启动的早期平板 / 上网本无法启动本套件的镜像；2GB 内存可装但较卡，低端机流畅度取决于硬件，软件优化不能替代加内存 / 换 SSD。
 - 批处理脚本不会自动备份数据，也不会检查磁盘上的重要文件；重装与优化前必须自行备份。
-- 未在真实新装系统上执行自动化验收；`scripts/装完验收.bat` 的报告字段取决于 WMI / CIM 可用性与系统状态。
+- 未在真实新装系统上执行自动化验收；`scripts/装完验收.bat` 的报告字段取决于 WMI / CIM 可用性与系统状态（`firmware_type` 在极少数环境可能为空，此时仍会输出磁盘 `PartitionStyle`）。
+- 软件清单版本核验于 2027-01-02，官网随时可能更新；LTSC 2019（1809）已停止主流支持，部分最新版软件可能不再兼容，若官方安装器拒绝请使用官网归档兼容版或升级系统，不要从第三方下载旧安装包。
+- 软件清单不托管安装包，也无法替第三方软件未来版本的捆绑 / 弹窗行为作绝对保证；安装前核对数字签名，安装时选自定义并取消全部附赠，发现强制捆绑立即退出并向 Issue 反馈。
 
 ### 贡献与反馈
 
@@ -186,38 +199,42 @@ python tests/check_kit.py
 
 **Win10 LTSC 2019 Install Kit** is a practical collection of setup guides and batch scripts for Simplified Chinese Windows 10 Enterprise LTSC 2019 x64:
 
-- a step-by-step Chinese guide from USB preparation and BIOS settings through installation to first login;
-- a driver download and verification checklist with official-source and install-order guidance;
-- two elevated batch scripts: one-click tuning (`.NET 3.5` check, hibernation, page file, search indexing / telemetry / OneDrive startup, power plan) and post-install acceptance (writes a text report);
-- three printable A4 quick cards: setup steps, troubleshooting table and software-list suggestions.
+- a step-by-step Chinese guide from USB creation (Rufus; Legacy + MBR and UEFI + GPT routes), BIOS settings and partitioning through installation, OOBE, first login, troubleshooting and low-end hardware guidance;
+- a driver download and verification checklist with official-source, older-hardware and install-order guidance;
+- an official software and first-boot checklist (verified 2027-01-02) with official download pages, anti-bundleware rules and a complete post-install first-boot workflow;
+- two elevated batch scripts: one-click tuning (`.NET 3.5` precheck, hibernation, RAM-aware page file, search indexing / telemetry / OneDrive startup, power plan — switches to High Performance when available, otherwise keeps the current plan) and post-install acceptance (writes a GBK text report with CPU / RAM summary, firmware mode and disk partition style);
+- three printable A4 quick cards: setup steps (both routes), troubleshooting table and software / first-boot checklist.
 
-The repo contains text guides and reviewable batch scripts (GBK-encoded) only — no ISO, driver binaries or real machine details are bundled.
+The repo contains text guides, reviewable batch scripts (GBK-encoded), a Python static checker and an icon only — no ISO, driver binaries, software installers or real machine details are bundled.
 
 ### Key Features
 
-- **Step-by-step setup guide**: `docs/装系统分步清单.md` covers boot-media creation, BIOS/UEFI settings, partitioning, installation, first login and wrap-up.
-- **Driver checklist**: `docs/驱动下载清单.md` lists official sources, verification methods and install-order guidance.
-- **One-click tuning batch**: `scripts/一键优化.bat` prompts for `.NET 3.5`, disables hibernation, sets the page file, handles search indexing / telemetry / OneDrive startup and switches to a high-performance power plan.
-- **Acceptance batch**: `scripts/装完验收.bat` collects OS build, drivers, page file, disks and network details into a text report beside the script.
+- **Step-by-step setup guide**: `docs/装系统分步清单.md` covers boot-media creation (Rufus; Legacy + MBR and UEFI + GPT routes), both BIOS configurations, both partition layouts, installation, OOBE, first login, troubleshooting and low-end / older-hardware recommendations.
+- **Driver checklist**: `docs/驱动下载清单.md` lists official sources, verification methods, install order and older-hardware notes.
+- **Official software & first-boot checklist**: `docs/必备软件与开荒清单.md` (Chinese) covers Doubao, WeChat, WeChat Input Method, Chrome, Microsoft Edge (optional), 7-Zip, LibreOffice, SumatraPDF, VLC, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent and Tencent Meeting with official download pages and versions verified on 2027-01-02, plus anti-bundleware rules, first-boot order, privacy / startup / Defender settings and an acceptance table. It links to official sites only — no installers are hosted, and no cracked, lite, modified or activation tools are recommended.
+- **One-click tuning batch**: `scripts/一键优化.bat` checks `.NET 3.5` and asks for confirmation first, then disables hibernation, computes a RAM-aware page file (initial = RAM/2, max = RAM×1.5 with bounds), handles search indexing / telemetry / OneDrive startup and selects the High Performance power plan when the machine provides it (otherwise keeps the current plan with a notice, not a warning); key steps (hibernation, page file, service config, power plan, Fast Startup) check exit codes and summarize warnings.
+- **Acceptance batch**: `scripts/装完验收.bat` collects OS build, hardware summary (CPU / RAM), firmware mode (`firmware_type`: UEFI or Legacy), disk partition style (`PartitionStyle`: GPT or MBR), driver status, page file, hibernation file, disks, network and activation state through PowerShell CIM and writes a consistent ANSI/GBK report beside the script (no raw WMIC redirection).
 - **A4 print pages**: three Markdown quick cards under `print/` ready for PDF export / printing.
 - **Generic, sanitized templates**: every document uses generic steps and placeholder examples — no real accounts, serials, hostnames or keys.
 
-### Verified Test Summary
+### Pre-release Check Summary
 
 Pre-release checks (see [docs/TESTING.md](docs/TESTING.md)):
 
 | Check | Result |
 | --- | --- |
-| Python checker `tests/check_kit.py` (required files, UTF-8 docs, GBK/GB18030 batch decoding) | ✅ Passed |
-| Cross-reference fix (removed stale reference to a non-existent ordering document) | ✅ Now points to README plus this guide / driver checklist |
-| Sensitive-data scan | ✅ 0 hits |
-| Actually reinstalling Windows / running the batch files | ⏸ Not performed on a real host during publication; validate in a VM or lab machine |
+| Python checker `tests/check_kit.py` (required files, UTF-8 and relative links for all Markdown, official-domain allowlist for software links, GBK/GB18030 + CRLF batch files, key script assertions, secret-pattern scan) | ✅ Passed |
+| Doc/script consistency (Legacy + MBR / UEFI + GPT routes, low-end guidance, USB creation, OOBE offline entry, install order, `.NET 3.5` precheck, RAM-aware page file, report encoding plus firmware / partition info, official software & first-boot checklist) | ✅ Synced |
+| Sensitive-data pattern scan | ✅ 0 hits |
+| Actually reinstalling Windows / running the batch files | ⏸ Not run on a real Windows 10 LTSC 2019 host; validate in a VM or lab machine |
 
 ### 系统要求 / Requirements
 
-- **Target OS**: Windows 10 Enterprise LTSC 2019 x64 (Simplified Chinese)
-- **Authoring environment**: a working Windows PC (do not use the target USB stick as storage while writing it), a USB drive of 8 GB+, internet access for downloads
-- **Script runtime**: elevated batch (the scripts check privileges with `fltmc`)
+- **Target OS**: Windows 10 Enterprise LTSC 2019 x64 (Simplified Chinese) with built-in Windows PowerShell 5.1
+- **Authoring environment**: a working Windows PC (do not use the target USB stick as storage while writing it), a USB drive of 8 GB+ (16 GB+ recommended if you also store drivers / software), internet access for downloads
+- **Hardware coverage**: choose **Legacy + MBR** (older / CSM-only machines) or **UEFI + GPT** (newer / UEFI-only machines, disks >2TB); never mix the routes; the x64 image requires Intel / AMD x86-64 capability, so the very few early tablets / netbooks with 32-bit UEFI only and ARM64 devices are not supported
+- **Low-end machines**: 2GB RAM installs but feels sluggish; 4GB RAM + HDD is usable for light work; prefer more RAM / an SSD and follow the low-end guidance at the end of the main guide
+- **Script runtime**: elevated batch (both scripts check privileges with `fltmc`; the acceptance script still runs without elevation but may miss some hardware details)
 - **Note**: scripts use `chcp 936` and GBK encoding; preserve the encoding when editing or Chinese text will break
 
 ### Installation
@@ -228,20 +245,21 @@ Pre-release checks (see [docs/TESTING.md](docs/TESTING.md)):
 git clone https://github.com/qiqi0126/win10-ltsc2019-install-kit.git
 ```
 
-2. Read `docs/装系统分步清单.md` and `docs/驱动下载清单.md`; prepare the USB drive, official image and offline `.NET 3.5` source if needed.
-3. After installing Windows, copy the whole `scripts/` folder to the new system (keep both `.bat` files in the same folder).
-4. Right-click `scripts\一键优化.bat` and `scripts\装完验收.bat`, choose “Run as administrator”, and read each script before running it.
-5. For paper copies, export the Markdown files under `print/` to PDF and print on A4.
+2. Read `docs/装系统分步清单.md`, `docs/驱动下载清单.md` and `docs/必备软件与开荒清单.md`; prepare the USB drive, obtain the LTSC 2019 x64 ISO from a lawful source, and prepare the offline `.NET 3.5` source (`sources\sxs` is usually included on the LTSC 2019 ISO — verify your image).
+3. After installing Windows, copy the whole `scripts/` folder to the new system (for example to the desktop; keep both `.bat` files together).
+4. Review both scripts: when run as administrator, `scripts\一键优化.bat` first checks `.NET 3.5` and lists the settings it will change before asking for confirmation; `scripts\装完验收.bat` writes `验收报告.txt`. Run them in the first-boot order given in the next step; read each script before running it.
+5. Follow `docs/必备软件与开荒清单.md` for first-boot setup and official software installation: confirm the OS / activation and create the initial restore point after first login, then apply Windows Update, privacy / basic settings, enable `.NET 3.5`, install drivers and runtimes, run tuning and acceptance, and finally install official software and finish the checklist. Download from official sites only, choose custom install and clear every bundled option; do not install any PC manager, security suite, cleaner, booster, wallpaper/navigation tool or cracked/activation tool.
+6. For paper copies, export the Markdown files under `print/` to PDF and print on A4.
 
 ### Quick Start
 
 ```text
-1) Build the installer USB with the official media tool or another trusted method (back up data first)
-2) Follow docs/装系统分步清单.md: BIOS/UEFI → partitions → install → first login
-3) Follow docs/驱动下载清单.md to install official chipset / GPU / NIC / audio drivers
-4) If .NET 3.5 is needed, enable it with DISM pointing at an offline source (see guide)
-5) Right-click scripts\一键优化.bat → Run as administrator
-6) Right-click scripts\装完验收.bat → Run as administrator, then read the report beside it
+1) Build the installer USB with Rufus or another trusted tool using Legacy + MBR or UEFI + GPT matching the target machine (back up data first)
+2) Follow docs/装系统分步清单.md for the matching route: BIOS → partitions → install → OOBE → first login
+3) Follow docs/必备软件与开荒清单.md first: confirm OS / activation (winver, slmgr.vbs /xpr) and create the initial restore point
+4) Apply all Windows Update updates → privacy / basic settings → enable .NET 3.5 offline with DISM from sources\sxs on the ISO or USB (see driver checklist §6) → install official drivers and runtimes
+5) Right-click scripts\一键优化.bat → Run as administrator (checks .NET 3.5, then asks for confirmation) → reboot → run scripts\装完验收.bat and read the report beside it
+6) After acceptance passes, follow docs/必备软件与开荒清单.md to install official software (official sites only; custom install, clear every bundled option) → clean startup / review Defender → create a completion restore point and back up
 ```
 
 See `print/打印页2-故障对照表.md` for troubleshooting details.
@@ -250,24 +268,27 @@ See `print/打印页2-故障对照表.md` for troubleshooting details.
 
 | File / script | Purpose |
 | --- | --- |
-| `docs/装系统分步清单.md` | Complete Chinese walkthrough from USB creation to first login |
+| `docs/装系统分步清单.md` | Complete Chinese walkthrough from USB creation and both BIOS routes to first login, plus low-end guidance |
 | `docs/驱动下载清单.md` | Driver sources, verification and install order |
-| `scripts/一键优化.bat` | Elevated tuning: `.NET 3.5`, hibernation, page file, indexing/telemetry/OneDrive, power plan |
-| `scripts/装完验收.bat` | Elevated acceptance report: OS build, drivers, page file, disks, network |
+| `docs/必备软件与开荒清单.md` | Official latest software (verified 2027-01-02), official links, anti-bundleware rules and first-boot workflow (Chinese) |
+| `scripts/一键优化.bat` | Elevated tuning: `.NET 3.5` precheck, hibernation, RAM-aware page file, indexing/telemetry/OneDrive, power plan (High Performance when available) |
+| `scripts/装完验收.bat` | Elevated acceptance report (GBK): OS build, CPU / RAM summary, UEFI / Legacy firmware mode, GPT / MBR partition style, drivers, page file, hibernation file, disks, network, activation state |
 | `print/打印页1-装机速查卡.md` | A4 setup quick card |
-| `print/打印页2-故障对照表.md` | Common boot / driver / activation troubleshooting table |
-| `print/打印页3-软件清单.md` | Generic software category checklist |
+| `print/打印页2-故障对照表.md` | Common boot / install / driver troubleshooting table |
+| `print/打印页3-软件清单.md` | Official software & first-boot quick card (print page 3) |
 | `python tests/check_kit.py` | Static documentation/script validation (used by CI) |
 
 ### Architecture Overview
 
-The repo has three layers: `docs/` holds the actionable main guides, `scripts/` holds the two post-install elevated batch files, and `print/` holds printable summaries; `tests/check_kit.py` and CI verify encodings, required files, batch encoding and stale references. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The repo has three layers: `docs/` holds the actionable main guides and checklists (including both boot routes, low-end guidance and the official software / first-boot guide), `scripts/` holds the two post-install elevated batch files, and `print/` holds printable summaries; `tests/check_kit.py` and CI verify file completeness, Markdown UTF-8 and relative links, the official-domain allowlist for software links, batch GBK encoding and CRLF, key script assertions and secret patterns. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Security & Reliability
 
 - Installation erases the target disk; back up all data and double-check the selected boot drive first.
 - No ISO, drivers or activation tools are bundled; obtain images and drivers only from official or trusted sources.
-- Both batch files change system settings (hibernation, page file, service/scheduled-task startup, power plan); read and adapt them before running.
+- The software list links to official sites only and hosts no installers or mirrors; no cracked, lite, modified or activation tools are recommended. Official pages or installers may show promotions or pre-checked extras — always use custom install, clear every bundled option and verify the digital signature; `驱动总裁` (DrvCeo) is an emergency-only driver tool and only its main program should be installed.
+- `一键优化.bat` changes system settings (hibernation, page file, service/scheduled-task startup, power plan); it lists the changes and waits for confirmation before running. Read it first; see [docs/FAQ.md](docs/FAQ.md) for rollback steps. The power plan is switched only when the machine provides High Performance; otherwise the current plan stays with a notice.
+- `装完验收.bat` only reads system information and writes a report beside itself; it does not change system settings.
 - Every guide and script uses generic steps — no real hostnames, users, serial numbers or keys.
 - If BitLocker / device encryption is on, back up the recovery key and decrypt before reinstalling to avoid unrecoverable data.
 
@@ -277,7 +298,8 @@ The repo has three layers: `docs/` holds the actionable main guides, `scripts/` 
 win10-ltsc2019-install-kit/
 ├── docs/
 │   ├── 装系统分步清单.md
-│   └── 驱动下载清单.md
+│   ├── 驱动下载清单.md
+│   └── 必备软件与开荒清单.md
 ├── scripts/
 │   ├── 一键优化.bat          # GBK-encoded, run as administrator
 │   └── 装完验收.bat          # GBK-encoded, run as administrator
@@ -286,7 +308,7 @@ win10-ltsc2019-install-kit/
 │   ├── 打印页2-故障对照表.md
 │   └── 打印页3-软件清单.md
 ├── tests/check_kit.py        # Static checker (CI)
-├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md
+├── docs/ARCHITECTURE.md · docs/TESTING.md · docs/FAQ.md · docs/必备软件与开荒清单.md
 ├── assets/icon.png
 ├── .github/workflows/ci.yml
 ├── LICENSE · SECURITY.md · CONTRIBUTING.md · CHANGELOG.md · AGENTS.md
@@ -299,6 +321,7 @@ win10-ltsc2019-install-kit/
 | --- | --- |
 | [docs/装系统分步清单.md](docs/装系统分步清单.md) | Main installation walkthrough |
 | [docs/驱动下载清单.md](docs/驱动下载清单.md) | Driver sources and verification checklist |
+| [docs/必备软件与开荒清单.md](docs/必备软件与开荒清单.md) | Official latest software, official links, anti-bundleware rules and first-boot workflow (Chinese) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Repository layout and script design boundaries |
 | [docs/TESTING.md](docs/TESTING.md) | Static check results and manual acceptance scope |
 | [docs/FAQ.md](docs/FAQ.md) | Setup, drivers, script encoding and troubleshooting |
@@ -310,17 +333,20 @@ win10-ltsc2019-install-kit/
 python tests/check_kit.py
 ```
 
-- Checks: required files exist, Markdown decodes as UTF-8, `.bat` files decode as GBK / GB18030 and are non-empty, key cross-references do not point to missing docs, and README / LICENSE / security docs are present.
-- Edit `.bat` files with a GBK-aware editor and keep CRLF; `.gitattributes` declares `*.bat text eol=crlf`.
+- Checks: required files exist, all Markdown decodes as UTF-8 with valid relative links, software links use the official-domain allowlist, `.bat` files decode as GBK/GB18030 and use CRLF, key script assertions (`.NET 3.5` check, RAM-aware page file, report encoding, no raw WMIC writes), secret-pattern scan and version consistency.
+- Edit `.bat` files with a GBK-aware editor and keep CRLF; `.gitattributes` uses `working-tree-encoding=GBK eol=crlf` for `*.bat`: Git stores UTF-8 for review and checks out GBK + CRLF on clone. If a single raw `.bat` downloaded from the web looks garbled, use `git clone` or re-save it as GBK in a GBK-aware editor.
 - CI runs the Python checker on `windows-latest`; batch files are never executed.
 
 ### Known Limitations
 
 - Targets Simplified Chinese Windows 10 Enterprise LTSC 2019 x64 only; Windows 11, other LTSC releases or other languages may use different menu names and components.
 - No ISO, drivers, activation tools or other binaries are provided; prepare lawful sources yourself.
-- BIOS keys, menu labels and partition layouts vary by motherboard/firmware — follow your actual device.
+- BIOS keys, menu labels and partition layouts vary by motherboard/firmware — follow your actual device; the Legacy + MBR and UEFI + GPT routes must match the USB options, BIOS settings, boot entry and target partition style, and must never be mixed.
+- x64 only: the very few early tablets / netbooks with 32-bit UEFI only cannot boot this kit's image; 2GB RAM installs but is slow, and low-end performance depends on hardware — software tuning cannot replace adding RAM or an SSD.
 - Batch scripts do not back up data or check for important files; back up before reinstalling or tuning.
-- Automated acceptance was not run on a freshly installed system; report fields from `scripts/装完验收.bat` depend on WMI/CIM availability and system state.
+- Automated acceptance was not run on a freshly installed system; report fields from `scripts/装完验收.bat` depend on WMI/CIM availability and system state (`firmware_type` may be blank in rare environments, while disk `PartitionStyle` is still reported).
+- Software versions were verified on 2027-01-02 and may change any time; Windows 10 LTSC 2019 (1809) is past mainstream support, so some latest releases may no longer be compatible. If the official installer refuses to run, use an archived compatible build from the official site or upgrade Windows — never download old installers from third-party sites.
+- The software list hosts no installers and cannot make an absolute guarantee about future bundling or pop-up behavior of third-party releases; verify digital signatures, use custom install and clear every bundled option, and exit immediately if forced bundling appears. Report issues via GitHub Issues.
 
 ### Contributing & Feedback
 

@@ -4,14 +4,17 @@
 
 | 版本 / Version | 支持 / Supported |
 | --- | --- |
-| 1.0.0（最新 / latest） | ✅ |
+| 1.0.3（最新 / latest） | ✅ |
+| 1.0.2 | ❌ |
+| 1.0.1 | ❌ |
+| 1.0.0 | ❌ |
 | 更早版本 / Older versions | ❌ |
 
 ## 安全模型 / Security model
 
-本套件只包含纯文本 Markdown 文档、GBK 编码批处理和打印页，不携带 ISO、驱动、激活工具或任何真实机器信息；所有步骤使用通用示例与官方来源建议。批处理需以管理员身份运行并会修改休眠、虚拟内存、服务/计划任务自启与电源计划等设置，首次使用前应先阅读内容并备份数据。
+本套件只包含纯文本 Markdown 文档、GBK 编码批处理、打印页、Python 静态校验脚本与图标，不携带 ISO、驱动、软件安装包、激活工具或任何真实机器信息；所有步骤使用通用示例与官方来源建议。`docs/必备软件与开荒清单.md` 只提供官方入口链接，不托管安装包，不推荐破解版 / 精简版 / 绿色修改版 / 激活工具；第三方官网或安装器可能自带推广位或附赠勾选，需核对数字签名、自定义安装并取消全部附赠，`驱动总裁` 仅作缺驱动时的应急工具且只装本体。`一键优化.bat` 需管理员运行，会先检查 `.NET 3.5`、列出将修改的项目并等待确认，随后修改休眠、虚拟内存、服务/计划任务自启与电源计划等设置；`装完验收.bat` 仅读取系统信息并写入同目录报告。首次使用前应先阅读内容并备份数据。
 
-The kit contains plain-text Markdown guides, GBK-encoded batch files and printable pages only — no ISO, drivers, activation tools or real machine data. All steps use generic examples and official-source recommendations. The batch files run elevated and change hibernation, page file, service/scheduled-task startup and power plan settings; read them and back up data before first use.
+The kit contains plain-text Markdown guides, GBK-encoded batch files, printable pages, a Python static checker and an icon only — no ISO, drivers, software installers, activation tools or real machine data. All steps use generic examples and official-source recommendations. `docs/必备软件与开荒清单.md` links to official sites only and hosts no installers; it recommends no cracked, lite, modified or activation tools. Official pages or installers may include promotions or pre-checked extras — verify digital signatures, use custom install and clear every bundled option; `驱动总裁` (DrvCeo) is emergency-only and only its main program should be installed. `一键优化.bat` runs elevated, checks `.NET 3.5`, lists the planned changes and waits for confirmation before changing hibernation, page file, service/scheduled-task startup and power plan settings; `装完验收.bat` only reads system information and writes a report beside itself. Read them and back up data before first use.
 
 ## 报告漏洞 / Reporting a vulnerability
 

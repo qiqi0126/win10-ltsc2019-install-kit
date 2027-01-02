@@ -1,5 +1,71 @@
 # Changelog · 更新日志
 
+## 1.0.3 — 2027-01-02
+
+### 中文
+
+- **适配全机型：新增 UEFI + GPT 安装路线**：`docs/装系统分步清单.md` 开头新增 Legacy + MBR / UEFI + GPT 路线选择表；Rufus 改为双路线参数；补充 UEFI 路线检查 `EFI\BOOT\BOOTX64.EFI`、Boot Menu 选带 `UEFI:` 前缀项、BIOS 关闭 CSM / Boot Mode=UEFI Only / Secure Boot 处理、UEFI 4 个左右分区（EFI / MSR / 恢复 / 主分区）核对、`msinfo32` 与磁盘管理复核启动模式 / 分区样式、`convert gpt` 与 UEFI 找不到 U 盘 / 签名错误排障，并补充 BitLocker 解密提醒、Intel RST / VMD 存储驱动加载与 ARM64 / 32 位 UEFI 不适用边界。
+- **适配低端机 / 老机器**：主清单新增「低端机 / 老机器适配建议」（2GB / 4GB 内存、机械硬盘、集显、关闭透明效果与调整为最佳性能、关闭常驻自启、优先加内存 / 换 SSD、32 位 UEFI 设备限制）；`docs/必备软件与开荒清单.md` 新增 2.10 节；`print/打印页1`、`print/打印页3` 同步速查提示；`docs/驱动下载清单.md` 补充老机驱动来源优先级说明。
+- **脚本全机型兼容**：`scripts/一键优化.bat` 在机型没有高性能电源计划时保持当前电源计划并给出提示（不再计为警告），避免部分笔记本 / 新平台被误报失败；`scripts/装完验收.bat` 新增 CPU / 内存摘要、`firmware_type` 固件模式（UEFI / Legacy）与磁盘 `PartitionStyle`（GPT / MBR）输出，便于核对安装路线。
+- **打印页与文档同步**：`print/打印页1` 重写为双路线速查卡，`print/打印页2` 增加 UEFI 启动项 / Secure Boot / GPT 与 MBR 冲突排障，`print/打印页3` 更新 Rufus 参数与低端机提示；README 中英文、FAQ（新增全机型与低端机问答）、ARCHITECTURE、TESTING、AGENTS、SECURITY 与版本号同步至 v1.0.3。
+- **扩充静态校验**：`tests/check_kit.py` 增加双路线（UEFI + GPT / Legacy + MBR）、低端机建议、电源计划缺失兼容处理、验收固件模式与分区样式断言，版本一致性检查更新到 1.0.3。
+- 本版仍仅做静态校验（含在 Windows 11 上只读验证 `$env:firmware_type` / `Get-Disk` 命令可用性），**未在真实 Windows 10 LTSC 2019 上分别完成两条路线重装或运行批处理**；实际效果请在虚拟机 / 测试机按 `docs/TESTING.md` 手工复核。
+
+### English
+
+- **All-machine support: added UEFI + GPT route**: added a Legacy + MBR vs. UEFI + GPT route table at the top of `docs/装系统分步清单.md`; Rufus instructions now cover both routes; added `EFI\BOOT\BOOTX64.EFI` checks, selecting the `UEFI:` boot entry, disabling CSM / `UEFI Only` / Secure Boot handling, checking the ~4 UEFI partitions (EFI / MSR / Recovery / Primary), verifying firmware mode and partition style with `msinfo32` / Disk Management, and `convert gpt` plus UEFI USB / Secure Boot troubleshooting; also added BitLocker decryption reminders, Intel RST / VMD storage-driver loading and ARM64 / 32-bit UEFI exclusions.
+- **Low-end / older-machine guidance**: the main guide now has a dedicated low-end section (2GB / 4GB RAM, HDD, integrated graphics, disable transparency and use best-performance mode, trim startup apps, prefer RAM / SSD upgrades, 32-bit UEFI limitation); added section 2.10 to `docs/必备软件与开荒清单.md`; updated `print/打印页1` and `print/打印页3`; added older-hardware driver source notes to `docs/驱动下载清单.md`.
+- **Scripts compatible across machines**: `scripts/一键优化.bat` now keeps the current power plan with a notice (not a warning) when High Performance is unavailable, avoiding false failures on some laptops / newer platforms; `scripts/装完验收.bat` now reports a CPU / RAM summary, `firmware_type` (UEFI or Legacy) and disk `PartitionStyle` (GPT or MBR) to verify the chosen route.
+- **Print pages & docs synced**: rewrote `print/打印页1` as a dual-route quick card, added UEFI boot entry / Secure Boot / GPT-MBR conflict rows to `print/打印页2`, updated `print/打印页3` Rufus options and low-end notes; synced README (both languages), FAQ (new all-machine and low-end Q&As), ARCHITECTURE, TESTING, AGENTS, SECURITY and bumped the version to v1.0.3.
+- **Expanded static checks**: `tests/check_kit.py` now asserts both routes (UEFI + GPT / Legacy + MBR), low-end guidance, graceful missing power plan handling, firmware / partition report fields and version consistency at 1.0.3.
+- This release remains statically checked (plus a read-only Windows 11 check that `$env:firmware_type` / `Get-Disk` work), **not verified by real Windows 10 LTSC 2019 reinstalls on both routes or by executing the batch files**; validate on a VM / test machine per `docs/TESTING.md`.
+
+## 1.0.2 — 2027-01-02
+
+### 中文
+
+- **新增官方必备软件与开荒清单**：新增 `docs/必备软件与开荒清单.md`，按 2027-01-02 官网核验版本列出豆包电脑版、微信 4.2.2、微信输入法 3.0.5.25、Chrome 159.0.8154.113、7-Zip 26.07、LibreOffice 26.8.4、SumatraPDF 3.6.1、VLC 3.0.24、腾讯会议 3.50.0.441、HiBit Uninstaller 4.0.10、Everything 1.4.1.1032、图吧工具箱 2027.01、驱动总裁 2.22.0.0、Rufus 4.16、Notepad++ 8.9.9.1、qBittorrent 5.3.2 及微软官方运行库，全部只给官方入口，不托管安装包。
+- **防流氓软件与特殊工具边界**：新增「防流氓软件铁律」，明确不装软件管家 / 卫士 / 管家 / 清理 / 加速 / 壁纸 / 导航 / 带弹窗软件、破解版、精简版、绿色修改版和激活工具；安装必须自定义并取消全部附赠，核对数字签名；驱动总裁只在缺驱动时应急且只装本体，图吧工具箱只认 `tbtool.cn` 且只做硬件验机，HiBit 清理前先建还原点。
+- **新增开荒流程与验收**：覆盖确认系统 / 激活、创建还原点、Windows Update、隐私与基础设置、`.NET 3.5` / 驱动 / 运行库、一键优化与验收、官方软件安装顺序、默认应用 / 启动项 / 浏览器扩展 / 输入法 / Defender 收尾、驱动导出、防流氓软件自查与开荒验收清单。
+- **打印页与主流程同步**：`print/打印页3-软件清单.md` 重写为「软件清单与开荒速查卡」，打印页 1、主装机清单 §⑪ 与最终检查清单同步引用；修正 Windows 10 LTSC 2019 不自带 Microsoft Edge（仅自带 IE11，Edge 需官网单独下载安装，且微软支持列表包含 LTSC 2019）的事实说明；README 中英文、FAQ、ARCHITECTURE、TESTING、AGENTS、CONTRIBUTING、SECURITY 全部同步，版本号更新为 v1.0.2。
+- **扩充静态校验**：`tests/check_kit.py` 增加新清单必需文件、关键软件与开荒断言，并对软件与开荒清单及打印页 3 的外链执行官方域名白名单校验（只允许豆包、腾讯、谷歌、7-Zip、LibreOffice、VideoLAN、HiBit、Everything、图吧、驱动总裁、Rufus、Notepad++、qBittorrent、微软等官方域名），防止后续误加第三方下载站或网盘链接。
+- **其他细修**：统一 README、主装机清单与打印页 1 的开荒顺序为「确认系统 / 激活 → 创建初始还原点 → Windows Update → 隐私与基础设置 → `.NET 3.5` / 驱动 / 运行库 → 一键优化 → 验收 → 官方软件」；修正文件资源管理器显示扩展名的设置说明与 FAQ 中 `.NET 3.5` 表述，补充 OneDrive 自启恢复步骤；移除第三方社区运行库合集推荐，只保留微软官方运行库；补充 LTSC 2019 默认不带 Microsoft Store 的说明、PowerShell 数字签名校验命令、脚本重复运行与副作用说明、驱动备份盘符提示、Defender 排除项检查，并补齐 README / FAQ 中的 SumatraPDF 与可选 Edge。
+- 本版仍仅做静态校验：软件版本号来自官网页面 / 官方更新日志核对，**未逐款在真实 Windows 10 LTSC 2019 上下载安装验证**；第三方安装器的实际捆绑 / 兼容行为可能随版本变化，安装前需核对签名与系统要求。
+
+### English
+
+- **Added official software & first-boot checklist**: new `docs/必备软件与开荒清单.md` (Chinese) lists Doubao Desktop, WeChat 4.2.2, WeChat Input Method 3.0.5.25, Chrome 159.0.8154.113, 7-Zip 26.07, LibreOffice 26.8.4, SumatraPDF 3.6.1, VLC 3.0.24, Tencent Meeting 3.50.0.441, HiBit Uninstaller 4.0.10, Everything 1.4.1.1032, TuBa Toolbox 2027.01, DrvCeo 2.22.0.0, Rufus 4.16, Notepad++ 8.9.9.1, qBittorrent 5.3.2 and Microsoft official runtimes (versions verified on 2027-01-02), with official links only and no hosted installers.
+- **Anti-bundleware rules & special-tool boundaries**: added hard rules against PC managers, security suites, cleaners, boosters, wallpaper/navigation tools, pop-up software, cracked/lite/modified builds and activation tools; require custom install, clearing every bundled option and checking digital signatures; DrvCeo is emergency-only and only its main program may be installed; TuBa Toolbox must come from `tbtool.cn` and is for hardware checking only; create a restore point before HiBit cleanup.
+- **Added first-boot workflow & acceptance**: confirm OS / activation → restore point → Windows Update → privacy / basic settings → `.NET 3.5` / drivers / runtimes → tuning & acceptance → ordered official software install → default apps / startup / browser extensions / input methods / Defender review → driver export, anti-bundleware self-check and acceptance table.
+- **Print page & guide sync**: rewrote `print/打印页3-软件清单.md` as a software / first-boot quick card; linked it from print page 1, main guide §⑪ and the final checklist; corrected the fact that Windows 10 LTSC 2019 does not include Microsoft Edge (IE11 only; Edge must be downloaded separately from Microsoft, whose supported-OS list includes LTSC 2019); synced README (both languages), FAQ, ARCHITECTURE, TESTING, AGENTS, CONTRIBUTING, SECURITY and bumped the version to v1.0.2.
+- **Expanded static checks**: `tests/check_kit.py` now requires the new checklist, asserts key software / first-boot content, and enforces an official-domain allowlist for links in the software / first-boot checklist and print page 3 (Doubao, Tencent, Google, 7-Zip, LibreOffice, VideoLAN, HiBit, Everything, TuBa, DrvCeo, Rufus, Notepad++, qBittorrent, Microsoft official, etc.) to prevent third-party download or mirror links.
+- **Other detail fixes**: aligned the first-boot order across README, the main guide and print page 1 as “confirm OS / activation → create initial restore point → Windows Update → privacy / basic settings → `.NET 3.5` / drivers / runtimes → tuning → acceptance → official software”; corrected the File Explorer file-extension setting instructions and the `.NET 3.5` wording in FAQ, added OneDrive startup recovery steps; removed the third-party community runtime-pack recommendation, keeping Microsoft official runtimes only; added notes that LTSC 2019 omits Microsoft Store, a PowerShell signature-check command, repeated-run / side-effect notes, drive-letter hints for driver backup, a Defender exclusions check, and SumatraPDF / optional Edge in README and FAQ software lists.
+- This release remains statically checked only: version numbers were verified against official pages / changelogs, **not downloaded and installed one by one on a real Windows 10 LTSC 2019 host**; third-party installer bundling / compatibility may change, so verify signatures and system requirements before installing.
+
+## 1.0.1 — 2027-01-02
+
+### 中文
+
+- **修复装机指南 OOBE 命令错误**：优先使用 LTSC 2019 自带「我没有 Internet 连接」离线入口；`bypassnro` 备用路径改为 `cd C:\Windows\System32\oobe` 后先确认 `bypassnro.cmd` 再运行，避免出现 `oobe\oobe\...` 的无效命令；补充笔记本 `Shift + Fn + F10` 说明。
+- **新增制作启动 U 盘步骤**：主清单与打印页补上 Rufus（MBR / BIOS / NTFS / 卷标 WIN10）流程及 `bootmgr`、`install.wim|esd`、`sources\sxs` 检查，修正 README 声称覆盖但正文缺失的问题。
+- **修复装机细节**：删除「点错升级不会有灾难」的错误说法；磁盘容量改为示例而非硬编码；补充 CPU 无核显时不可移装独显的说明、CSM 菜单位置因主板而异、Legacy + MBR 的 2TB 上限提示、GPT 分区报错处理、0x7B 蓝屏处理与 IDE→AHCI 安全模式切换法。
+- **重写 `一键优化.bat`**：新增 `.NET 3.5` 注册表启用检查与执行前确认；虚拟内存改为按物理内存动态计算（初始 = 内存/2、最大 = 内存×1.5，限 2048–8192 / 4096–16384 MB）；休眠、虚拟内存、服务配置、电源计划与快速启动等关键步骤检查返回码并汇总警告，不再把失败统称完成。
+- **重写 `装完验收.bat`**：移除与 `chcp 936` 混用的 WMIC 重定向，改用 PowerShell CIM 查询并统一以 ANSI/GBK 写入 `验收报告.txt`；报告目录不可写时直接报错退出；休眠文件路径改用 `%SystemDrive%\hiberfil.sys`。
+- **统一驱动与运行库来源**：芯片组驱动覆盖 Intel 与 AMD；运行库改为微软官方 VC++ 2015–2022 Redistributable / DirectX End-User Runtime，不再推荐「放心用」的第三方修复工具；补充 `.NET 3.5` 需管理员命令行并先确认 `sources\sxs`。
+- **文档同步**：README 中英文、主清单、驱动清单、打印页、FAQ、ARCHITECTURE、TESTING、AGENTS、CONTRIBUTING、SECURITY 全部同步；新增一键优化回滚说明；修正 `.editorconfig` 的 UTF-8 全局设置与 GBK 批处理冲突；`.gitattributes` 对 `*.bat` 使用 `working-tree-encoding=GBK eol=crlf`（Git 存 UTF-8、检出自动转 GBK + CRLF，避免 LF 导致 `goto` 标签异常）；扩充 `tests/check_kit.py` 静态校验范围。
+- 本版仍仅做静态校验（Markdown UTF-8/相对链接、批处理 GBK+CRLF、脚本关键断言、敏感模式、版本一致性），**未在真实 Windows 10 LTSC 2019 上重装或运行批处理**。
+
+### English
+
+- **Fixed OOBE command error in the setup guide**: prefer LTSC 2019's built-in "I don't have internet" offline path; fallback now `cd C:\Windows\System32\oobe`, verify `bypassnro.cmd`, then run it (avoids invalid `oobe\oobe\...`); noted `Shift + Fn + F10` on laptops.
+- **Added USB creation steps**: main guide and print card now cover Rufus (MBR / BIOS / NTFS / volume label WIN10) and checks for `bootmgr`, `install.wim|esd`, `sources\sxs`, matching README's claim.
+- **Fixed setup details**: removed the incorrect "clicking upgrade is harmless" claim; disk capacity is now an example; clarified discrete-GPU removal only with integrated graphics, CSM menu locations vary, the Legacy + MBR 2TB limit, GPT partition errors, 0x7B blue screen and the IDE→AHCI safe-mode switch procedure.
+- **Rewrote `一键优化.bat`**: added a `.NET 3.5` registry check and pre-run confirmation; page file now scales with physical RAM (initial = RAM/2, max = RAM×1.5, bounded to 2048–8192 / 4096–16384 MB); checks exit codes per step and summarizes warnings instead of reporting success on failure.
+- **Rewrote `装完验收.bat`**: removed WMIC redirection that broke under `chcp 936`, switched to PowerShell CIM with consistent ANSI/GBK `验收报告.txt`; fails clearly if the report folder is not writable; hibernation path now `%SystemDrive%\hiberfil.sys`.
+- **Unified driver/runtime sources**: chipset covers Intel and AMD; runtimes use Microsoft official VC++ 2015–2022 Redistributable / DirectX End-User Runtime instead of third-party repair tools; `.NET 3.5` requires an elevated prompt and checking `sources\sxs` first.
+- **Docs synced**: README (both languages), main guide, driver checklist, print pages, FAQ, ARCHITECTURE, TESTING, AGENTS, CONTRIBUTING, SECURITY; added rollback steps; fixed `.editorconfig` global UTF-8 vs GBK batch conflict; `.gitattributes` uses `working-tree-encoding=GBK eol=crlf` for `*.bat` (UTF-8 in Git, checked out as GBK + CRLF, avoiding LF-breaking `goto` labels); expanded `tests/check_kit.py` static checks.
+- This release remains statically checked only (Markdown UTF-8/relative links, batch GBK+CRLF, key script assertions, secret patterns, version consistency); **not reinstalled or run on a real Windows 10 LTSC 2019 machine**.
+
 ## 1.0.0 — 2026-12-25
 
 ### 中文

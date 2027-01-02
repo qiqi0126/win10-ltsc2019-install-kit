@@ -1,14 +1,24 @@
 root = true
 
 [*]
-charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
+[*.{md,py,yml,yaml,json,txt}]
+charset = utf-8
+
+# Batch files are GBK/GB18030 with CRLF. EditorConfig has no "gbk" charset
+# value, so charset is intentionally not set here — do not re-save as UTF-8.
+[*.bat]
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = false
+
 [*.ps1]
+charset = utf-8
 indent_size = 4
 
 [*.md]

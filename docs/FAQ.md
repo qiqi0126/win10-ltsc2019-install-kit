@@ -4,50 +4,116 @@
 
 ### Q：批处理打开后中文是乱码还能运行吗？
 
-不能，说明文件编码被改成 UTF-8 或 ANSI 不匹配。请重新下载原始文件，或用支持 GBK 的编辑器另存为 GBK / ANSI 并保持 `chcp 936`。
+不能，说明文件编码被改成 UTF-8 或 ANSI 不匹配。请重新下载原始文件，或用支持 GBK 的编辑器另存为 GBK / GB18030（中文 Windows 的「ANSI」即代码页 936，等同 GBK；非中文系统不要依赖 ANSI），并保留脚本开头的 `chcp 936`。
 
-### Q：为什么一键优化里提示找不到 .NET 3.5 源？
+### Q：一键优化提示未启用 .NET 3.5，怎么办？
 
-LTSC 2019 默认不含 .NET 3.5；需要准备与系统版本匹配的离线源并在管理员命令行用 DISM 启用，脚本只给出提示与检查，不联网下载。
+LTSC 2019 默认未启用 .NET 3.5。脚本会检查注册表中的启用状态；若未启用，会提示你按 `docs/驱动下载清单.md` 第 6 节用 DISM + 离线源启用，并询问是否继续执行其余优化（输入 N 或直接回车退出）。脚本不会联网下载或自动修复 .NET 源。
 
-### Q：`装完验收.bat` 的报告在哪里？
+### Q：`装完验收.bat` 的报告在哪里？为什么不是乱码？
 
-报告写在脚本所在目录（通常是 `scripts\验收报告.txt` 或同目录的文本文件），以管理员身份运行才能读取全部硬件与系统信息。
+报告写在脚本同目录的 `验收报告.txt`（通常位于 `scripts\` 下），统一以 ANSI/GBK（代码页 936）写入，用记事本即可正常打开。报告包含 CPU / 内存摘要、`firmware_type`（UEFI 或传统 BIOS）、磁盘分区样式（GPT 或 MBR）与原有各项系统检查，便于核对安装路线。以管理员身份运行可读取全部硬件与系统信息；即使脚本未提权也可运行，但个别硬件项可能显示为读取失败。若该目录不可写，脚本会直接提示并退出。
+
+### Q：能适配所有机型吗？老机 Legacy 和新机 UEFI 都能装吗？
+
+可以按机型选择两条互不混用的路线：`Legacy + MBR`（老机 / 只支持 CSM / 系统盘 ≤2TB，兼容优先）和 `UEFI + GPT`（新机 / 纯 UEFI / 系统盘 >2TB）。U 盘制作参数、BIOS 设置、Boot Menu 启动项、目标盘分区表必须与路线一一对应，详见 `docs/装系统分步清单.md` 开头的路线表和 `print/` 打印速查卡。本套件面向 Intel / AMD 的 x86-64 设备：极少数只支持 32 位 UEFI 的早期平板 / 上网本以及 ARM64 设备无法启动本套件的 x64 镜像，这不是套件能通过改参数解决的。
+
+### Q：低端机 / 老机器（2GB 或 4GB 内存、机械硬盘）能用吗？
+
+Windows 10 LTSC 2019 x64 最低要求 2GB 内存：2GB 能完成安装但会比较卡，建议优先加到 4GB 及以上；4GB 内存 + 机械硬盘可轻办公，按 `一键优化.bat` 的公式设置虚拟内存，减少常驻自启，关闭透明效果并在性能选项选「调整为最佳性能」。条件允许优先把系统盘换成 SSD；机械硬盘系统盘保持至少 15% 空闲并定期整理。低端机/老机器详细建议见 `docs/装系统分步清单.md` 末尾「低端机 / 老机器适配建议」与 `docs/必备软件与开荒清单.md` 2.10 节。需要说明：能装、能正常使用不等于绝对流畅，不能用软件优化替代硬件瓶颈。
 
 ### Q：安装后缺少驱动怎么办？
 
-按 `docs/驱动下载清单.md` 的官方来源和顺序安装芯片组、显卡、网卡、声卡等驱动；不要使用捆绑的第三方驱动包。
+按 `docs/驱动下载清单.md` 的官方来源和顺序安装芯片组（Intel / AMD，按实际平台）、显卡、网卡、声卡等驱动；运行库只从微软官方按需安装，不要使用捆绑的第三方驱动包。
+
+### Q：必备软件怎么选？会不会带流氓软件？开荒要做什么？
+
+按 `docs/必备软件与开荒清单.md` 操作：它只给官网入口、不托管安装包，版本核验于 2027-01-02，包含豆包、微信、微信输入法、Chrome、Microsoft Edge（可选）、7-Zip、LibreOffice、SumatraPDF、VLC、HiBit Uninstaller、Everything、图吧工具箱、驱动总裁、Rufus 等；不收破解版、精简版、绿色修改版或激活工具。安装时先核对数字签名，选「自定义」并取消全部附赠，发现强制捆绑立即退出；驱动总裁只在缺驱动时应急且只装本体，图吧工具箱只认 `tbtool.cn` 且只作硬件验机。开荒顺序：确认系统与激活 → 创建初始还原点 → Windows Update → 隐私 / 基础设置 → `.NET 3.5` → 驱动与运行库 → 一键优化与验收 → 安装官方软件 → 清理启动项与 Defender 复查 → 建「开荒完成」还原点并备份。
+
+### Q：Windows 10 LTSC 2019 没有 Microsoft Store，正常吗？
+
+正常。LTSC 2019 默认不带 Microsoft Store 和相机、Cortana 等消费类 UWP 应用，这是 LTSC 的精简设计；不需要也不要用来源不明的「恢复商店脚本」。本套件列出的软件都提供官网安装包，直接按 `docs/必备软件与开荒清单.md` 从官网下载即可。
+
+### Q：`一键优化.bat` 可以重复运行吗？关闭 Windows Search 等有什么影响？
+
+可以重复运行，但每次都会按当前物理内存重新计算并覆盖虚拟内存、电源计划（若机型支持则切到高性能）、Windows Search / DiagTrack 服务与 OneDrive 自启等设置；如果你后来手动改过这些项目，再次运行会再次覆盖。`装完验收.bat` 只读取信息，可多次运行。影响：关闭休眠会同时失去休眠与快速启动；关闭 Windows Search 后开始菜单仍可点击启动程序，但开始菜单 / 文件资源管理器的搜索与内容索引会受限或变慢；关闭 OneDrive 自启不等于卸载；若成功切换到高性能电源计划，笔记本耗电会增加。
 
 ### Q：能用于 Windows 11 吗？
 
 不建议。本套件面向 Windows 10 Enterprise LTSC 2019 x64 的组件与批处理命令编写，Windows 11 的界面、服务名和默认配置可能不同。
 
-### Q：文档里提到的旧引用修正了吗？
+### Q：`一键优化.bat` 改了哪些设置？怎么恢复？
 
-旧版曾有一处失效的文档引用，现已在 `docs/装系统分步清单.md` 修正为按本清单与《驱动下载清单》执行，相关验收项也已同步更新。
+它会关闭休眠、按物理内存调整虚拟内存、调整索引/诊断服务与 OneDrive 启动项、在机型支持时切换高性能电源计划（没有该计划时保持当前计划并提示，不计警告），并关闭快速启动。其中虚拟内存按「初始 = 物理内存/2（限制 2048–8192 MB），最大 = 物理内存×1.5（限制 4096–16384 MB）」计算，重启后生效。需要恢复默认时，以管理员身份逐条执行（仅执行你需要的项）：
+
+```cmd
+powercfg -h on
+wmic computersystem set AutomaticManagedPagefile=True
+sc config WSearch start= delayed-auto
+net start WSearch
+sc config DiagTrack start= auto
+net start DiagTrack
+powercfg -setactive SCHEME_BALANCED
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power" /v HiberbootEnabled /t REG_DWORD /d 1 /f
+```
+
+另外在「任务计划程序」中重新启用被禁用的任务。OneDrive 若启动项已被删除，打开 OneDrive 设置 → 找到「在我登录 Windows 时自动启动 OneDrive」并勾选（或在任务管理器 → 启动中启用）。脚本没有备份注册表；恢复前可先创建系统还原点。
 
 ## English
 
 ### Q: Chinese looks garbled when opening the batch file.
 
-Do not run it in that state — the encoding was changed away from GBK. Re-download the original file or re-save as GBK/ANSI in a GBK-aware editor while keeping `chcp 936`.
+Do not run it in that state — the encoding was changed away from GBK. Re-download the original file or re-save it as GBK / GB18030 in a GBK-aware editor (on Chinese Windows, “ANSI” is code page 936 and equals GBK; on non-Chinese systems do not rely on ANSI), keeping `chcp 936` at the top.
 
-### Q: One-click tuning says the .NET 3.5 source is missing.
+### Q: One-click tuning says .NET 3.5 is not enabled. What now?
 
-LTSC 2019 does not include .NET 3.5 by default. Prepare an offline source matching your build and enable it with DISM in an elevated prompt; the script only checks and prompts, it does not download.
+LTSC 2019 does not enable .NET 3.5 by default. The script checks the registry for its enabled state; if missing, it tells you to enable it with DISM and an offline source (see `docs/驱动下载清单.md` §6) and asks whether to continue with the remaining tuning (answer N or press Enter to stop). It does not download or repair .NET sources.
 
-### Q: Where is the acceptance report?
+### Q: Where is the acceptance report, and why is it not garbled?
 
-It is written beside the script (normally a text file in `scripts\`). Run as administrator so all hardware and system information can be read.
+It is written beside the script as `验收报告.txt` (normally under `scripts\`), using ANSI/GBK (code page 936) so Notepad opens it cleanly. The report includes a CPU / RAM summary, `firmware_type` (UEFI or Legacy BIOS), disk partition style (GPT or MBR) and the existing system checks so you can verify the installation route. Run as administrator for full hardware details; without elevation it still runs but some items may show as unreadable. If the folder is not writable, the script reports this and exits.
+
+### Q: Does it support all machines — both Legacy and UEFI?
+
+Yes — choose one of two routes and do not mix them: `Legacy + MBR` (older machines / CSM-only / system disk ≤2TB, compatibility-first) or `UEFI + GPT` (new machines / UEFI-only / system disk >2TB). The USB creation options, BIOS settings, Boot Menu entry and target partition style must all match the chosen route; see the route table at the top of `docs/装系统分步清单.md` and the printable cards under `print/`. This kit targets Intel / AMD x86-64 machines: a very small number of early tablets / netbooks that only support 32-bit UEFI, as well as ARM64 devices, cannot boot this kit's x64 image — a hardware limitation, not a settings issue.
+
+### Q: Can low-end / older machines (2GB or 4GB RAM, mechanical hard drive) run it?
+
+Windows 10 LTSC 2019 x64 requires at least 2GB RAM: 2GB can install but will feel sluggish, so upgrading to 4GB or more is recommended first. A 4GB + HDD machine is usable for light office work: let `一键优化.bat` set the RAM-aware page file, reduce startup apps, turn off transparency and choose “Adjust for best performance”. Prefer an SSD for the system disk when possible; keep at least 15% free space on an HDD and defragment it periodically. See “低端机 / 老机器适配建议” at the end of `docs/装系统分步清单.md` and section 2.10 in `docs/必备软件与开荒清单.md`. Note: installable and usable does not mean fast; software tuning cannot replace hardware upgrades.
 
 ### Q: Drivers are missing after install.
 
-Use the official sources and order in `docs/驱动下载清单.md` for chipset, GPU, NIC and audio drivers; avoid bundled third-party driver packs.
+Use the official sources and order in `docs/驱动下载清单.md` for chipset (Intel or AMD, whichever matches your platform), GPU, NIC and audio drivers; install runtimes only from Microsoft as needed, and avoid bundled third-party driver packs.
+
+### Q: Which essential software should I install, will it contain bundleware, and what is the first-boot workflow?
+
+Follow `docs/必备软件与开荒清单.md` (Chinese): it links to official sites only and hosts no installers; versions were verified on 2027-01-02, covering Doubao, WeChat, WeChat Input Method, Chrome, Microsoft Edge (optional), 7-Zip, LibreOffice, SumatraPDF, VLC, HiBit Uninstaller, Everything, TuBa Toolbox, DrvCeo, Rufus and more — no cracked, lite, modified or activation tools. Verify digital signatures, choose custom install and clear every bundled option; exit immediately if forced bundling appears. DrvCeo is emergency-only and only its main program should be installed; TuBa Toolbox must come from `tbtool.cn` and is for hardware checking only. First-boot order: confirm OS and activation → create an initial restore point → Windows Update → privacy / basics → `.NET 3.5` → drivers and runtimes → one-click tuning and acceptance → official software → startup cleanup and Defender review → create a completion restore point and back up.
+
+### Q: Windows 10 LTSC 2019 has no Microsoft Store — is that normal?
+
+Yes. LTSC 2019 does not include Microsoft Store or consumer UWP apps such as Camera and Cortana; this is by design. There is no need to use unknown “restore Store” scripts. Every app in this kit has an official installer — download it from the official site as described in `docs/必备软件与开荒清单.md`.
+
+### Q: Can `一键优化.bat` be run more than once? What are the side effects?
+
+Yes, it can be re-run, but each run recalculates and overwrites the page file, power plan (switches to High Performance when available), Windows Search / DiagTrack service settings and OneDrive startup entry based on the current RAM; any manual changes you made later will be overwritten. `装完验收.bat` is read-only and can be run repeatedly. Side effects: disabling hibernation also disables Fast Startup; disabling Windows Search still lets you click apps in Start, but Start / File Explorer search and content indexing will be limited or slower; disabling OneDrive startup does not uninstall OneDrive; when the High Performance plan is applied successfully, laptop power use increases.
 
 ### Q: Can I use it on Windows 11?
 
 Not recommended. The kit targets Windows 10 Enterprise LTSC 2019 x64 components and batch commands; Windows 11 UI, service names and defaults may differ.
 
-### Q: Does any doc still mention the ordering document?
+### Q: What does `一键优化.bat` change, and how do I roll back?
 
-An older revision had a stale reference; `docs/装系统分步清单.md` now points to this guide plus the driver checklist, and the related checklist items were updated.
+It disables hibernation, sets a RAM-aware page file, adjusts indexing/telemetry services and the OneDrive startup entry, selects the High Performance power plan when the machine provides it (otherwise keeps the current plan with a notice, not a warning), and turns off Fast Startup. The page file is calculated as initial = RAM/2 (clamped to 2048–8192 MB), maximum = RAM×1.5 (clamped to 4096–16384 MB), and takes effect after reboot. To restore defaults, run these in an elevated prompt (only the items you need):
+
+```cmd
+powercfg -h on
+wmic computersystem set AutomaticManagedPagefile=True
+sc config WSearch start= delayed-auto
+net start WSearch
+sc config DiagTrack start= auto
+net start DiagTrack
+powercfg -setactive SCHEME_BALANCED
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power" /v HiberbootEnabled /t REG_DWORD /d 1 /f
+```
+
+Then re-enable disabled tasks in Task Scheduler. If the OneDrive startup entry was deleted, open OneDrive settings and check “Start OneDrive automatically when I sign in to Windows” (or enable it under Task Manager → Startup). The script does not back up the registry; create a restore point first if you want a safety net.

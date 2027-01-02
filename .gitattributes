@@ -1,7 +1,8 @@
 * text=auto eol=lf
 *.ps1 text eol=crlf
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Batch files are edited as UTF-8 in Git but checked out / archived as GBK + CRLF.
+*.bat working-tree-encoding=GBK eol=crlf whitespace=cr-at-eol
+*.cmd working-tree-encoding=GBK eol=crlf whitespace=cr-at-eol
 *.png binary
 *.jpg binary
 *.webp binary
