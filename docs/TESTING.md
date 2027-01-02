@@ -17,7 +17,8 @@
 | 软件与开荒清单外链官方域名白名单（豆包、微信、微信输入法、Chrome、7-Zip、LibreOffice、VLC、HiBit、Everything、图吧工具箱、驱动总裁、Rufus、Notepad++、qBittorrent、腾讯会议、微软官方，以及 Python `python.org`、Git `git-scm.com`、VS Code `code.visualstudio.com`、Node.js `nodejs.org`、Adoptium `adoptium.net` 等） | ✅ 通过 |
 | 过时表述与敏感模式扫描（旧引用、个人路径等） | ✅ 0 命中 |
 | `.editorconfig` 无全局 UTF-8；`.gitattributes` 的 `working-tree-encoding=GBK eol=crlf` 让 Git 存 UTF-8、检出为 GBK + CRLF | ✅ 通过 |
-| 版本一致性（README 徽章 / CHANGELOG / SECURITY / AGENTS 均为 1.0.5） | ✅ 通过 |
+| 版本一致性（README 徽章 / CHANGELOG / SECURITY / AGENTS 均为 1.0.6） | ✅ 通过 |
+| 官方软件版本二次核验（2027-01-02）：Chrome `160.0.8195.45`、LibreOffice `26.2.3`、微信输入法 `3.0.5.25`、Notepad++ `8.9.9.1`（2026-11-12）、qBittorrent `5.3.2` 等全部条目按官网 / 官方仓库复核，旧版本字符串已加回归防护 | ✅ 通过（仅官方页面静态核对，未实机安装） |
 
 ### 测试边界
 
@@ -54,7 +55,8 @@ python tests/check_kit.py
 | Official-domain allowlist for software / first-boot checklist links (Doubao, WeChat, WeChat Input Method, Chrome, 7-Zip, LibreOffice, VLC, HiBit, Everything, TuBa Toolbox, DrvCeo, Rufus, Notepad++, qBittorrent, Tencent Meeting, Microsoft official, plus Python `python.org`, Git `git-scm.com`, VS Code `code.visualstudio.com`, Node.js `nodejs.org`, Adoptium `adoptium.net`, etc.) | ✅ Passed |
 | Stale-phrase and secret-pattern scan (old references, personal paths, etc.) | ✅ 0 hits |
 | `.editorconfig` has no global UTF-8; `.gitattributes` uses `working-tree-encoding=GBK eol=crlf` so Git stores UTF-8 and checks out GBK + CRLF | ✅ Passed |
-| Version consistency (README badge / CHANGELOG / SECURITY / AGENTS all 1.0.5) | ✅ Passed |
+| Version consistency (README badge / CHANGELOG / SECURITY / AGENTS all 1.0.6) | ✅ Passed |
+| Second official-version audit (2027-01-02): Chrome `160.0.8195.45`, LibreOffice `26.2.3`, WeChat Input Method `3.0.5.25`, Notepad++ `8.9.9.1` (2026-11-12), qBittorrent `5.3.2` and every other entry re-checked against official pages / repositories, with regression guards for stale version strings | ✅ Passed (static official-page audit only, no real-host install) |
 
 ### Test boundary
 

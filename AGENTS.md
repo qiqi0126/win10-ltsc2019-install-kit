@@ -2,7 +2,7 @@
 
 ## 项目定位 / What this repository is
 
-**Win10 LTSC 2019 装机与优化套件（Win10 LTSC 2019 Install Kit）** v1.0.5。Windows 10 Enterprise LTSC 2019 x64 通用装机与优化套件（覆盖 Legacy + MBR / UEFI + GPT 双路线与低端机适配）：分步文档、驱动清单、官方软件与开荒清单（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin 编程工具链）、管理员批处理脚本与 A4 打印页。
+**Win10 LTSC 2019 装机与优化套件（Win10 LTSC 2019 Install Kit）** v1.0.6。Windows 10 Enterprise LTSC 2019 x64 通用装机与优化套件（覆盖 Legacy + MBR / UEFI + GPT 双路线与低端机适配）：分步文档、驱动清单、官方软件与开荒清单（含 Python / Git / Visual Studio Code / Node.js / Eclipse Temurin 编程工具链）、管理员批处理脚本与 A4 打印页。
 
 Generic Windows 10 Enterprise LTSC 2019 x64 setup and tuning kit: step-by-step guides, driver checklist, official software & first-boot checklist, elevated batch scripts and A4 quick cards.
 

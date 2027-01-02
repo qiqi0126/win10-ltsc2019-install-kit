@@ -1,5 +1,27 @@
 # Changelog · 更新日志
 
+## 1.0.6 — 2027-01-02
+
+### 中文
+
+- **二次逐项核验官方软件版本**：重新核对 `docs/必备软件与开荒清单.md` 中全部官方软件与编程工具条目的官网页面 / 官方仓库 / 官方更新日志，确认没有遗漏核心类别，也没有加入任何软件管家、安全卫士、捆绑推广、破解版、精简版、绿色修改版或激活工具。
+- **修正 Google Chrome 版本**：由 `159.0.8154.113` 更新为 `160.0.8195.45`（2026-12-16 稳定版补丁；2027-01-02 按 Google Chrome VersionHistory 稳定通道复核；官网在线安装器会自动更新）。
+- **修正 LibreOffice 版本**：由 `26.8.4`（并去除 `27.2.0.1` RC 的无官网依据描述）更正为 `26.2.3`（2027-01-02 官网下载页当前最新稳定版，Windows x86-64 提供 MSI；`25.8.7` 为旧版），并同步说明官网系统要求标注 Windows 10 / 11、未单独列出 1809。
+- **澄清微信输入法与 Notepad++ 版本/日期**：微信输入法 `3.0.5.25` 经官网 Windows 下载入口当前安装包 `WeTypeSetup_3.0.5.25_3.exe` 复核确认，官网更新日志页当前仍公示 `3.0.4`（2026-12-11）；Notepad++ `8.9.9.1` 的官方发布日期修正为 `2026-11-12`。
+- **确认其余软件版本无误**：豆包电脑版（官网最新版，自动更新）、微信 Windows `4.2.2`、7-Zip `26.07`、SumatraPDF `3.6.1`、VLC `3.0.24`、腾讯会议 `3.50.0.441`、HiBit Uninstaller `4.0.10`、Everything `1.4.1.1032`、图吧工具箱 `2027.01`、驱动总裁 `2.22.0.0`、Rufus `4.16`、Notepad++ `8.9.9.1`、qBittorrent `5.3.2`，以及 Python `3.15.3`、Git for Windows `2.56.1(2)`、Visual Studio Code `1.151.1`、Node.js `26.15.1 LTS`、Eclipse Temurin JDK `25 LTS 25.0.5.1+2` 均与官方页面一致；Microsoft Edge（可选）与微软官方 VC++ / DirectX 运行库继续只给官方入口。
+- **文档、打印页与静态校验同步**：`print/打印页3-软件清单.md` 更新 Chrome 与 LibreOffice 版本；`README.md` 徽章、`SECURITY.md`、`AGENTS.md`、`docs/TESTING.md` 同步到 1.0.6；`tests/check_kit.py` 增加当前版本断言，并阻止旧版 Chrome / LibreOffice 版本字符串回流到软件清单与打印页 3。
+- 本版仍只做官方页面与仓库的静态核对，**未在真实 Windows 10 LTSC 2019 上逐款下载安装**；官网可能随时更新，实际下载以官网当前页面为准。
+
+### English
+
+- **Second full official-version audit**: re-checked every official software and programming-tool entry in `docs/必备软件与开荒清单.md` against vendor pages, official repositories and official changelogs; confirmed no core category is missing and no PC manager, security-suite bundleware, cracked/lite/modified build or activation tool was added.
+- **Fixed Google Chrome version**: corrected `159.0.8154.113` to `160.0.8195.45` (stable patch dated 2026-12-16; re-verified via Google Chrome VersionHistory stable channel on 2027-01-02; the official online installer updates automatically).
+- **Fixed LibreOffice version**: corrected `26.8.4` (and removed the inaccurate `27.2.0.1` RC claim) to `26.2.3` (the current latest stable release on the official download page on 2027-01-02, with a Windows x86-64 MSI; `25.8.7` is the older version), and clarified that the official system requirements list Windows 10 / 11 without explicitly naming 1809.
+- **Clarified WeChat Input Method version / Notepad++ date**: WeChat Input Method `3.0.5.25` was confirmed through the current official Windows download `WeTypeSetup_3.0.5.25_3.exe`, while the official changelog page still lists `3.0.4` (2026-12-11); Notepad++ `8.9.9.1` official release date corrected to `2026-11-12`.
+- **Confirmed all other versions**: Doubao Desktop (official latest, auto-updating), WeChat for Windows `4.2.2`, 7-Zip `26.07`, SumatraPDF `3.6.1`, VLC `3.0.24`, Tencent Meeting `3.50.0.441`, HiBit Uninstaller `4.0.10`, Everything `1.4.1.1032`, TuBa Toolbox `2027.01`, DrvCeo `2.22.0.0`, Rufus `4.16`, Notepad++ `8.9.9.1`, qBittorrent `5.3.2`, plus Python `3.15.3`, Git for Windows `2.56.1(2)`, Visual Studio Code `1.151.1`, Node.js `26.15.1 LTS` and Eclipse Temurin JDK `25 LTS 25.0.5.1+2` all match their official pages; Microsoft Edge (optional) and Microsoft official VC++ / DirectX runtimes remain official-link-only.
+- **Docs, print card and static checks synced**: `print/打印页3-软件清单.md` updated for Chrome and LibreOffice; the `README.md` badge, `SECURITY.md`, `AGENTS.md` and `docs/TESTING.md` bumped to 1.0.6; `tests/check_kit.py` now asserts the current versions and blocks the stale Chrome / LibreOffice version strings from returning to the software checklist or print page 3.
+- This release remains a static audit against official pages and repositories only; **no software was downloaded and installed one by one on a real Windows 10 LTSC 2019 host**. Official pages may change at any time — always use the current official download page.
+
 ## 1.0.5 — 2027-01-02
 
 ### 中文
